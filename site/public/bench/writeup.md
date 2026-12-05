@@ -26,6 +26,13 @@ WRITING SLOTS
   and disappears in production.
 -->
 
+<figure class="demo-video">
+<div class="figure-img"><iframe src="https://www.youtube-nocookie.com/embed/EzL6mrQD-48" title="Verity Bench demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<figcaption>Two minute demo. <a href="https://youtu.be/EzL6mrQD-48">Watch on YouTube</a></figcaption>
+</figure>
+
+Full results: [26 models on 36 tasks](/v2/)
+
 You can access VerityBench here: [https://github.com/Henrik66/veritybench/](https://github.com/Henrik66/veritybench/)
 
 **Note:** The runs for non-open-weights models here were run locally in Docker. They have been rerun in Valkyrie, but the results here reflect information from the Docker runs.
