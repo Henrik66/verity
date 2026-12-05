@@ -1,7 +1,7 @@
 ---
 title: Verity Bench
 dek:
-byline: Frontier AI Evals Revenue Track, Pranav Balakrishnan, Arsh Singh, Henrik Gombos
+byline: Frontier AI Evals Revenue Track | Pranav Balakrishnan, Arsh Singh, Henrik Gombos.
 date:
 site: https://frontieraievals.com
 site_name: Frontier AI Evals
