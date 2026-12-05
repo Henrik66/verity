@@ -1096,7 +1096,7 @@ td.n,th.n{text-align:right}
 
     const title = meta.title || 'Untitled';
     /* brand: the smiley mark and "VerityBench" in the brand yellow, kept together on one line */
-    $('title').innerHTML = inline(title).replace(/^VerityBench/, `<span class="brand"><img class="brand-mark" src="${MARK}" alt="">VerityBench</span>`);
+    $('title').innerHTML = inline(title).replace(/^VerityBench(:?)/, `<span class="brand"><img class="brand-mark" src="${MARK}" alt="">VerityBench$1</span>`);
     $('date').innerHTML = meta.date ? inline(meta.date) : '';
     $('byline').innerHTML = meta.byline ? inline(meta.byline) : '';
     $('sub').innerHTML = meta.subtitle ? inline(meta.subtitle) : DEV ? '<span class="slot">[write subtitle]</span>' : '';
