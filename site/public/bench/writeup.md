@@ -1,7 +1,7 @@
 ---
-title: VerityBench: Evaluating Sales Agents Under Constraints
-subtitle:
-byline: Frontier AI Evals Revenue Track | Pranav Balakrishnan, Arsh Singh, Henrik Gombos.
+title: VerityBench
+subtitle: Evaluating Sales Agents Under Constraints
+byline: Pranav Balakrishnan, Arsh Singh, Henrik Gombos
 date: December 5, 2026
 hero:
 site: https://frontieraievals.com
@@ -25,6 +25,8 @@ WRITING SLOTS
   A paragraph that is only [write here] (or [write ...]) shows as a yellow slot on localhost or with ?dev,
   and disappears in production.
 -->
+
+You can access VerityBench here: [https://github.com/Henrik66/veritybench/](https://github.com/Henrik66/veritybench/)
 
 ## Introduction
 
@@ -101,3 +103,7 @@ Each of the 18 sales books also has a matched variant in which one fact changes.
 [write here: Describe model access, agent harness, system prompts, tool availability, task randomization, execution limits, repetitions, and scoring reproducibility.]
 
 All reported results correspond to VerityBench v1 and the evaluation run described above. The benchmark and its evaluation implementation are available publicly in the VerityBench repository.
+
+<hr class="repo-divider">
+
+You can access VerityBench here: [https://github.com/Henrik66/veritybench/](https://github.com/Henrik66/veritybench/)

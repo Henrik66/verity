@@ -35,7 +35,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none !important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:400 19px/1.7 var(--font);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.7 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:.2em;text-decoration-thickness:1px;transition:text-decoration-color .2s}
 a:hover{text-decoration-color:currentColor}
 ::selection{background:#fff;color:#000}
@@ -78,10 +78,11 @@ h1{font-weight:500;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spac
 .toc.hide ol{opacity:0;pointer-events:none}
 
 /* ---------- body ---------- */
-#content{padding-bottom:120px}
+#content{padding-bottom:64px}
 #content > * + *{margin-top:1.2em}
 p.note{font-style:italic;color:var(--soft)}
 h2{font-weight:500;font-size:clamp(24px,2.3vw,30px);line-height:1.2;letter-spacing:-.02em;margin-top:96px !important;scroll-margin-top:40px}
+#content > h2:first-of-type{margin-top:24px !important}
 h3{font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.01em;margin-top:56px !important}
 h4{font-weight:600;font-size:17px;margin-top:40px !important}
 #content h2 + *,#content h3 + *,#content h4 + *{margin-top:.7em}
@@ -93,6 +94,7 @@ code{font:400 .84em var(--mono);background:#222;border:1px solid var(--line);pad
 pre{background:#1c1c1c;border:1px solid var(--line);border-radius:12px;padding:20px 22px;overflow-x:auto;font:400 14px/1.7 var(--mono)}
 pre code{background:none;border:0;padding:0;font-size:inherit}
 hr{border:0;height:1px;background:var(--line);margin:64px 0 !important}
+.repo-divider{background:#fff;margin:24px 0 !important}
 blockquote{border-left:1px solid var(--line-2);padding-left:24px;margin:48px 0 !important}
 blockquote p{font-size:clamp(21px,2vw,25px);line-height:1.45;letter-spacing:-.01em}
 blockquote p + p{margin-top:.6em}
@@ -299,17 +301,11 @@ td.n,th.n{text-align:right}
   .fig{scroll-margin-top:60px}
 }
 
-/* ---------- footer ---------- */
-.end{border-top:1px solid var(--line);padding:36px var(--pad) 44px;font-size:15px;color:var(--muted)}
-.end .row{max-width:var(--wide);margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.end a{text-decoration:none}
-.end a:hover{color:var(--fg)}
-
 @media (max-width:1180px){
   .toc{display:none}
 }
 @media (max-width:760px){
-  body{font-size:17px}
+  body{font-size:16px}
   .compare{grid-template-columns:1fr}
   #content .card{padding:18px 16px 20px}
   .stat + .stat{border-left:0;border-top:1px solid var(--line)}
@@ -339,13 +335,6 @@ td.n,th.n{text-align:right}
   <nav class="toc" id="toc" aria-label="Contents"></nav>
   <main class="col" id="content"></main>
 </div>
-
-<footer class="end">
-  <div class="row">
-    <a id="site" href="https://frontieraievals.com">Frontier AI Evals</a>
-    <a href="#">Back to top ↑</a>
-  </div>
-</footer>
 
 <script src="replay.js"></script>
 <script src="figures.js"></script>
@@ -1103,8 +1092,6 @@ td.n,th.n{text-align:right}
     if (meta.site) $('heroLinks').innerHTML = `<a href="${esc(meta.site)}" target="_blank" rel="noopener">${esc(meta.site_name || meta.site)}</a>`;
     document.title = title.replace(/[*_]/g, '');
     if (meta.dek) document.querySelector('meta[name="description"]').content = meta.dek;
-    if (meta.site) $('site').href = meta.site;
-    if (meta.site_name) $('site').textContent = meta.site_name;
     if (meta.hero && /^v\d/.test(meta.hero)) {
       /* a rendered video by name, e.g. "v1-loop": muted, looping, lazy; a poster with a play button under reduced motion */
       MEDIA.then(M => {
@@ -1157,13 +1144,8 @@ td.n,th.n{text-align:right}
         /* the current section is the last heading that has reached the top band; a short section stays current
            even when the next heading is already on screen */
         const line = Math.min(140, innerHeight * .35);
-        /* pad the end of the page just enough that the last heading can scroll up to the line, so short closing
-           sections still get highlighted; the pad shrinks to nothing once those sections have text */
-        const content = $('content'), extra = +content.dataset.extra || 0;
-        const tail = content.getBoundingClientRect().bottom - extra - hs[hs.length - 1].getBoundingClientRect().top;
-        const need = Math.max(0, Math.ceil(innerHeight - line + 24 - tail));
-        if (Math.abs(need - extra) > 2) { content.dataset.extra = need; content.style.paddingBottom = `calc(120px + ${need}px)`; }
         hs.forEach((h, i) => { if (h.getBoundingClientRect().top < line) k = i; });
+        if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) k = hs.length - 1;
         links.forEach((a, i) => a.classList.toggle('on', i === k));
         mlinks.forEach((a, i) => a.classList.toggle('on', i === k));
         mt.querySelector('.cur').innerHTML = hs[0].getBoundingClientRect().top < line ? heads[k].txt : '';
