@@ -23,8 +23,8 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   let bytes = 0;
   const media = [];
   page.on('response', async r => { try { const b = await r.body(); bytes += b.length; if (/\/media\//.test(r.url())) media.push(r.url().replace(/^.*\/media\//, '')); } catch { /* streamed */ } });
-  await page.goto(`${ORIGIN}/bench/${PAGE}/index.html${PROD ? '?prod' : ''}`);
-  await page.waitForSelector('.fig .fig-body svg, .fig .fig-body .rp-fit', { timeout: 15000 });
+  await page.goto(`${ORIGIN}/bench/${PAGE === 'main' ? '' : PAGE + '/'}index.html${PROD ? '?prod' : ''}`);
+  await page.waitForSelector('.fig .fig-body svg, .fig .fig-body .rp-fit, .fig .fig-body video', { timeout: 15000 });
   await page.waitForTimeout(800);
   const before = [...media];
   const r = await page.evaluate(async () => {

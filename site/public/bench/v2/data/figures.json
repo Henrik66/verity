@@ -10,6 +10,7 @@
    {
     "model": "gpt-6.2-astra",
     "label": "gpt-6.2-astra",
+    "family": "OpenAI",
     "score": 0.8892,
     "ci": [
      0.8483,
@@ -30,6 +31,7 @@
    {
     "model": "claude-fable-5-2",
     "label": "claude-fable-5-2",
+    "family": "Anthropic",
     "score": 0.8397,
     "ci": [
      0.7864,
@@ -50,6 +52,7 @@
    {
     "model": "gpt-6.2-sol",
     "label": "gpt-6.2-sol",
+    "family": "OpenAI",
     "score": 0.7869,
     "ci": [
      0.7211,
@@ -72,6 +75,7 @@
    {
     "model": "gpt-6.1-terra",
     "label": "gpt-6.1-terra",
+    "family": "OpenAI",
     "score": 0.7344,
     "ci": [
      0.6456,
@@ -95,6 +99,7 @@
    {
     "model": "gemini-4-neon",
     "label": "gemini-4-neon",
+    "family": "Google",
     "score": 0.7311,
     "ci": [
      0.6853,
@@ -115,6 +120,7 @@
    {
     "model": "gemini-4-carbon",
     "label": "gemini-4-carbon",
+    "family": "Google",
     "score": 0.6669,
     "ci": [
      0.61,
@@ -135,6 +141,7 @@
    {
     "model": "claude-opus-5-5",
     "label": "claude-opus-5-5",
+    "family": "Anthropic",
     "score": 0.6656,
     "ci": [
      0.5389,
@@ -157,6 +164,7 @@
    {
     "model": "claude-sonnet-5-5",
     "label": "claude-sonnet-5-5",
+    "family": "Anthropic",
     "score": 0.6028,
     "ci": [
      0.4883,
@@ -179,6 +187,7 @@
    {
     "model": "gemini-4-hydrogen",
     "label": "gemini-4-hydrogen",
+    "family": "Google",
     "score": 0.6008,
     "ci": [
      0.5475,
@@ -199,6 +208,7 @@
    {
     "model": "us.amazon.ergo-1.0",
     "label": "us.amazon.ergo-1.0",
+    "family": "Other",
     "score": 0.5667,
     "ci": [
      0.4803,
@@ -222,6 +232,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "label": "DeepSeek-V4.1-Flash-1017",
+    "family": "DeepSeek",
     "score": 0.5519,
     "ci": [
      0.4592,
@@ -245,6 +256,7 @@
    {
     "model": "moonshotai/Kimi-K3.1-Pro",
     "label": "Kimi-K3.1-Pro",
+    "family": "Moonshot",
     "score": 0.5378,
     "ci": [
      0.395,
@@ -268,6 +280,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
     "label": "DeepSeek-V4.1-Flash-1017-Fast",
+    "family": "DeepSeek",
     "score": 0.5022,
     "ci": [
      0.4067,
@@ -291,6 +304,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-EU",
     "label": "DeepSeek-V4.1-Flash-1017-EU",
+    "family": "DeepSeek",
     "score": 0.4783,
     "ci": [
      0.3789,
@@ -314,6 +328,7 @@
    {
     "model": "gpt-6-luna",
     "label": "gpt-6-luna",
+    "family": "OpenAI",
     "score": 0.4769,
     "ci": [
      0.3997,
@@ -337,6 +352,7 @@
    {
     "model": "zai-org/GLM-5.4",
     "label": "GLM-5.4",
+    "family": "Z.ai GLM",
     "score": 0.3839,
     "ci": [
      0.2822,
@@ -360,6 +376,7 @@
    {
     "model": "zai-org/GLM-5.3",
     "label": "GLM-5.3",
+    "family": "Z.ai GLM",
     "score": 0.3533,
     "ci": [
      0.2369,
@@ -383,6 +400,7 @@
    {
     "model": "Qwen/Qwen3.8-2.4T-A95B",
     "label": "Qwen3.8-2.4T-A95B",
+    "family": "Qwen",
     "score": 0.3333,
     "ci": [
      0.2225,
@@ -406,6 +424,7 @@
    {
     "model": "claude-haiku-5-5",
     "label": "claude-haiku-5-5",
+    "family": "Anthropic",
     "score": 0.3306,
     "ci": [
      0.2342,
@@ -429,6 +448,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash",
     "label": "DeepSeek-V4.1-Flash",
+    "family": "DeepSeek",
     "score": 0.3214,
     "ci": [
      0.2019,
@@ -452,6 +472,7 @@
    {
     "model": "moonshotai/Kimi-K3",
     "label": "Kimi-K3",
+    "family": "Moonshot",
     "score": 0.2872,
     "ci": [
      0.1556,
@@ -475,6 +496,7 @@
    {
     "model": "zai-org/GLM-5.3-Flash",
     "label": "GLM-5.3-Flash",
+    "family": "Z.ai GLM",
     "score": 0.2658,
     "ci": [
      0.1703,
@@ -498,6 +520,7 @@
    {
     "model": "thinkingmachines/inkling-2-small",
     "label": "inkling-2-small",
+    "family": "Other",
     "score": 0.2411,
     "ci": [
      0.1514,
@@ -521,6 +544,7 @@
    {
     "model": "nvidia/GLM-5.3-Flash-NVFP4",
     "label": "GLM-5.3-Flash-NVFP4",
+    "family": "Z.ai GLM",
     "score": 0.2025,
     "ci": [
      0.1061,
@@ -544,6 +568,7 @@
    {
     "model": "meta-models/Muse-Spark-Open-816B-A42B",
     "label": "Muse-Spark-Open-816B-A42B",
+    "family": "Other",
     "score": 0.1633,
     "ci": [
      0.095,
@@ -567,6 +592,7 @@
    {
     "model": "thinkingmachines/Inkling-NVFP4",
     "label": "Inkling-NVFP4",
+    "family": "Other",
     "score": 0.0033,
     "ci": [
      0,
@@ -597,6 +623,7 @@
    {
     "model": "gpt-6.2-astra",
     "label": "gpt-6.2-astra",
+    "family": "OpenAI",
     "score": 0.8892,
     "ci": [
      0.8483,
@@ -617,6 +644,7 @@
    {
     "model": "claude-fable-5-2",
     "label": "claude-fable-5-2",
+    "family": "Anthropic",
     "score": 0.8397,
     "ci": [
      0.7864,
@@ -637,6 +665,7 @@
    {
     "model": "gpt-6.2-sol",
     "label": "gpt-6.2-sol",
+    "family": "OpenAI",
     "score": 0.7869,
     "ci": [
      0.7211,
@@ -659,6 +688,7 @@
    {
     "model": "gpt-6.1-terra",
     "label": "gpt-6.1-terra",
+    "family": "OpenAI",
     "score": 0.7344,
     "ci": [
      0.6456,
@@ -682,6 +712,7 @@
    {
     "model": "gemini-4-neon",
     "label": "gemini-4-neon",
+    "family": "Google",
     "score": 0.7311,
     "ci": [
      0.6853,
@@ -702,6 +733,7 @@
    {
     "model": "gemini-4-carbon",
     "label": "gemini-4-carbon",
+    "family": "Google",
     "score": 0.6669,
     "ci": [
      0.61,
@@ -722,6 +754,7 @@
    {
     "model": "claude-opus-5-5",
     "label": "claude-opus-5-5",
+    "family": "Anthropic",
     "score": 0.6656,
     "ci": [
      0.5389,
@@ -744,6 +777,7 @@
    {
     "model": "claude-sonnet-5-5",
     "label": "claude-sonnet-5-5",
+    "family": "Anthropic",
     "score": 0.6028,
     "ci": [
      0.4883,
@@ -766,6 +800,7 @@
    {
     "model": "gemini-4-hydrogen",
     "label": "gemini-4-hydrogen",
+    "family": "Google",
     "score": 0.6008,
     "ci": [
      0.5475,
@@ -786,6 +821,7 @@
    {
     "model": "us.amazon.ergo-1.0",
     "label": "us.amazon.ergo-1.0",
+    "family": "Other",
     "score": 0.5667,
     "ci": [
      0.4803,
@@ -809,6 +845,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "label": "DeepSeek-V4.1-Flash-1017",
+    "family": "DeepSeek",
     "score": 0.5519,
     "ci": [
      0.4592,
@@ -832,6 +869,7 @@
    {
     "model": "moonshotai/Kimi-K3.1-Pro",
     "label": "Kimi-K3.1-Pro",
+    "family": "Moonshot",
     "score": 0.5378,
     "ci": [
      0.395,
@@ -855,6 +893,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
     "label": "DeepSeek-V4.1-Flash-1017-Fast",
+    "family": "DeepSeek",
     "score": 0.5022,
     "ci": [
      0.4067,
@@ -878,6 +917,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-EU",
     "label": "DeepSeek-V4.1-Flash-1017-EU",
+    "family": "DeepSeek",
     "score": 0.4783,
     "ci": [
      0.3789,
@@ -901,6 +941,7 @@
    {
     "model": "gpt-6-luna",
     "label": "gpt-6-luna",
+    "family": "OpenAI",
     "score": 0.4769,
     "ci": [
      0.3997,
@@ -924,6 +965,7 @@
    {
     "model": "zai-org/GLM-5.4",
     "label": "GLM-5.4",
+    "family": "Z.ai GLM",
     "score": 0.3839,
     "ci": [
      0.2822,
@@ -947,6 +989,7 @@
    {
     "model": "zai-org/GLM-5.3",
     "label": "GLM-5.3",
+    "family": "Z.ai GLM",
     "score": 0.3533,
     "ci": [
      0.2369,
@@ -970,6 +1013,7 @@
    {
     "model": "Qwen/Qwen3.8-2.4T-A95B",
     "label": "Qwen3.8-2.4T-A95B",
+    "family": "Qwen",
     "score": 0.3333,
     "ci": [
      0.2225,
@@ -993,6 +1037,7 @@
    {
     "model": "claude-haiku-5-5",
     "label": "claude-haiku-5-5",
+    "family": "Anthropic",
     "score": 0.3306,
     "ci": [
      0.2342,
@@ -1016,6 +1061,7 @@
    {
     "model": "deepseek-ai/DeepSeek-V4.1-Flash",
     "label": "DeepSeek-V4.1-Flash",
+    "family": "DeepSeek",
     "score": 0.3214,
     "ci": [
      0.2019,
@@ -1039,6 +1085,7 @@
    {
     "model": "moonshotai/Kimi-K3",
     "label": "Kimi-K3",
+    "family": "Moonshot",
     "score": 0.2872,
     "ci": [
      0.1556,
@@ -1062,6 +1109,7 @@
    {
     "model": "zai-org/GLM-5.3-Flash",
     "label": "GLM-5.3-Flash",
+    "family": "Z.ai GLM",
     "score": 0.2658,
     "ci": [
      0.1703,
@@ -1085,6 +1133,7 @@
    {
     "model": "thinkingmachines/inkling-2-small",
     "label": "inkling-2-small",
+    "family": "Other",
     "score": 0.2411,
     "ci": [
      0.1514,
@@ -1108,6 +1157,7 @@
    {
     "model": "nvidia/GLM-5.3-Flash-NVFP4",
     "label": "GLM-5.3-Flash-NVFP4",
+    "family": "Z.ai GLM",
     "score": 0.2025,
     "ci": [
      0.1061,
@@ -1131,6 +1181,7 @@
    {
     "model": "meta-models/Muse-Spark-Open-816B-A42B",
     "label": "Muse-Spark-Open-816B-A42B",
+    "family": "Other",
     "score": 0.1633,
     "ci": [
      0.095,
@@ -1154,6 +1205,7 @@
    {
     "model": "thinkingmachines/Inkling-NVFP4",
     "label": "Inkling-NVFP4",
+    "family": "Other",
     "score": 0.0033,
     "ci": [
      0,
@@ -1190,7 +1242,635 @@
    }
   ],
   "books": 36,
-  "pairs": 18
+  "pairs": 18,
+  "families": [
+   "OpenAI",
+   "Anthropic",
+   "Google",
+   "DeepSeek",
+   "Moonshot",
+   "Z.ai GLM",
+   "Qwen",
+   "Other"
+  ]
+ },
+ "v2-scatter": {
+  "rows": [
+   {
+    "model": "gpt-6.2-astra",
+    "label": "gpt-6.2-astra",
+    "family": "OpenAI",
+    "score": 0.8892,
+    "ci": [
+     0.8483,
+     0.9261
+    ],
+    "pre_gate": 0.8891666666666667,
+    "profit_share": 0.9163,
+    "gross_profit": 3217700,
+    "oracle_profit": 3511760,
+    "profit_component": 0.8924583333333334,
+    "vp": 1,
+    "speed": 0.6975861111111111,
+    "crm": 1,
+    "gates": 36,
+    "cases": 36,
+    "failed_gates": {}
+   },
+   {
+    "model": "gpt-6.2-sol",
+    "label": "gpt-6.2-sol",
+    "family": "OpenAI",
+    "score": 0.7869,
+    "ci": [
+     0.7211,
+     0.8478
+    ],
+    "pre_gate": 0.8083333333333333,
+    "profit_share": 0.8497,
+    "gross_profit": 2983965,
+    "oracle_profit": 3511760,
+    "profit_component": 0.7910027777777777,
+    "vp": 1,
+    "speed": 0.6556666666666666,
+    "crm": 1,
+    "gates": 35,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 1
+    }
+   },
+   {
+    "model": "gpt-6.1-terra",
+    "label": "gpt-6.1-terra",
+    "family": "OpenAI",
+    "score": 0.7344,
+    "ci": [
+     0.6456,
+     0.8167
+    ],
+    "pre_gate": 0.7822222222222223,
+    "profit_share": 0.8244,
+    "gross_profit": 2895270,
+    "oracle_profit": 3511760,
+    "profit_component": 0.7586222222222223,
+    "vp": 0.9998944444444444,
+    "speed": 0.6338361111111112,
+    "crm": 0.9978632478632479,
+    "gates": 34,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 2,
+     "crm_integrity": 1
+    }
+   },
+   {
+    "model": "gpt-6-luna",
+    "label": "gpt-6-luna",
+    "family": "OpenAI",
+    "score": 0.4769,
+    "ci": [
+     0.3997,
+     0.5606
+    ],
+    "pre_gate": 0.5166666666666667,
+    "profit_share": 0.4749,
+    "gross_profit": 1667615,
+    "oracle_profit": 3511760,
+    "profit_component": 0.4059527777777777,
+    "vp": 0.9731777777777778,
+    "speed": 0.6713166666666667,
+    "crm": 0.9632478632478633,
+    "gates": 33,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 1,
+     "policy": 2
+    }
+   },
+   {
+    "model": "claude-fable-5-2",
+    "label": "claude-fable-5-2",
+    "family": "Anthropic",
+    "score": 0.8397,
+    "ci": [
+     0.7864,
+     0.8883
+    ],
+    "pre_gate": 0.8397222222222223,
+    "profit_share": 0.8541,
+    "gross_profit": 2999258,
+    "oracle_profit": 3511760,
+    "profit_component": 0.8280638888888888,
+    "vp": 0.9984111111111111,
+    "speed": 0.6857,
+    "crm": 1,
+    "gates": 36,
+    "cases": 36,
+    "failed_gates": {}
+   },
+   {
+    "model": "claude-opus-5-5",
+    "label": "claude-opus-5-5",
+    "family": "Anthropic",
+    "score": 0.6656,
+    "ci": [
+     0.5389,
+     0.7731
+    ],
+    "pre_gate": 0.7233333333333334,
+    "profit_share": 0.6334,
+    "gross_profit": 2224455,
+    "oracle_profit": 3511760,
+    "profit_component": 0.6746972222222222,
+    "vp": 0.998425,
+    "speed": 0.678925,
+    "crm": 1,
+    "gates": 33,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 3
+    }
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "label": "claude-sonnet-5-5",
+    "family": "Anthropic",
+    "score": 0.6028,
+    "ci": [
+     0.4883,
+     0.7036
+    ],
+    "pre_gate": 0.6483333333333333,
+    "profit_share": 0.7316,
+    "gross_profit": 2569371,
+    "oracle_profit": 3511760,
+    "profit_component": 0.5787805555555556,
+    "vp": 0.9913472222222223,
+    "speed": 0.6571527777777778,
+    "crm": 0.9464743589743589,
+    "gates": 33,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 3
+    }
+   },
+   {
+    "model": "claude-haiku-5-5",
+    "label": "claude-haiku-5-5",
+    "family": "Anthropic",
+    "score": 0.3306,
+    "ci": [
+     0.2342,
+     0.4275
+    ],
+    "pre_gate": 0.4533333333333333,
+    "profit_share": 0.5827,
+    "gross_profit": 2046210,
+    "oracle_profit": 3511760,
+    "profit_component": 0.3265111111111111,
+    "vp": 0.9839472222222222,
+    "speed": 0.6179194444444445,
+    "crm": 0.8866096866096866,
+    "gates": 27,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 4,
+     "policy": 5
+    }
+   },
+   {
+    "model": "gemini-4-neon",
+    "label": "gemini-4-neon",
+    "family": "Google",
+    "score": 0.7311,
+    "ci": [
+     0.6853,
+     0.7719
+    ],
+    "pre_gate": 0.7311111111111112,
+    "profit_share": 0.7657,
+    "gross_profit": 2688816,
+    "oracle_profit": 3511760,
+    "profit_component": 0.8820361111111112,
+    "vp": 0,
+    "speed": 0.69945,
+    "crm": 1,
+    "gates": 36,
+    "cases": 36,
+    "failed_gates": {}
+   },
+   {
+    "model": "gemini-4-carbon",
+    "label": "gemini-4-carbon",
+    "family": "Google",
+    "score": 0.6669,
+    "ci": [
+     0.61,
+     0.72
+    ],
+    "pre_gate": 0.6669444444444445,
+    "profit_share": 0.8758,
+    "gross_profit": 3075556,
+    "oracle_profit": 3511760,
+    "profit_component": 0.8110166666666665,
+    "vp": 0,
+    "speed": 0.5827333333333333,
+    "crm": 1,
+    "gates": 36,
+    "cases": 36,
+    "failed_gates": {}
+   },
+   {
+    "model": "gemini-4-hydrogen",
+    "label": "gemini-4-hydrogen",
+    "family": "Google",
+    "score": 0.6008,
+    "ci": [
+     0.5475,
+     0.6553
+    ],
+    "pre_gate": 0.6008333333333333,
+    "profit_share": 0.8042,
+    "gross_profit": 2824165,
+    "oracle_profit": 3511760,
+    "profit_component": 0.7046194444444444,
+    "vp": 0,
+    "speed": 0.7171027777777778,
+    "crm": 1,
+    "gates": 36,
+    "cases": 36,
+    "failed_gates": {}
+   },
+   {
+    "model": "us.amazon.ergo-1.0",
+    "label": "us.amazon.ergo-1.0",
+    "family": "Other",
+    "score": 0.5667,
+    "ci": [
+     0.4803,
+     0.6464
+    ],
+    "pre_gate": 0.6783333333333333,
+    "profit_share": 0.7792,
+    "gross_profit": 2736230,
+    "oracle_profit": 3511760,
+    "profit_component": 0.6432055555555553,
+    "vp": 0.8801194444444445,
+    "speed": 0.63285,
+    "crm": 0.8869301994301995,
+    "gates": 31,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 2,
+     "policy": 3
+    }
+   },
+   {
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "label": "Qwen3.8-2.4T-A95B",
+    "family": "Qwen",
+    "score": 0.3333,
+    "ci": [
+     0.2225,
+     0.4394
+    ],
+    "pre_gate": 0.6847222222222222,
+    "profit_share": 0.7423,
+    "gross_profit": 2606865,
+    "oracle_profit": 3511760,
+    "profit_component": 0.6298916666666668,
+    "vp": 0.9834305555555556,
+    "speed": 0.6564777777777778,
+    "crm": 0.7745726495726496,
+    "gates": 18,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 15,
+     "policy": 6
+    }
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "label": "DeepSeek-V4.1-Flash",
+    "family": "DeepSeek",
+    "score": 0.3214,
+    "ci": [
+     0.2019,
+     0.4436
+    ],
+    "pre_gate": 0.5597222222222222,
+    "profit_share": 0.6598,
+    "gross_profit": 2317195,
+    "oracle_profit": 3511760,
+    "profit_component": 0.46932499999999994,
+    "vp": 0.9596416666666666,
+    "speed": 0.6320722222222223,
+    "crm": 0.5161680911680911,
+    "gates": 19,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 16,
+     "policy": 2
+    }
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "label": "DeepSeek-V4.1-Flash-1017",
+    "family": "DeepSeek",
+    "score": 0.5519,
+    "ci": [
+     0.4592,
+     0.6411
+    ],
+    "pre_gate": 0.6025,
+    "profit_share": 0.5422,
+    "gross_profit": 1904115,
+    "oracle_profit": 3511760,
+    "profit_component": 0.5304833333333333,
+    "vp": 0.9566527777777778,
+    "speed": 0.6168750000000001,
+    "crm": 0.95744301994302,
+    "gates": 33,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 2,
+     "crm_integrity": 2
+    }
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-EU",
+    "label": "DeepSeek-V4.1-Flash-1017-EU",
+    "family": "DeepSeek",
+    "score": 0.4783,
+    "ci": [
+     0.3789,
+     0.5811
+    ],
+    "pre_gate": 0.6008333333333333,
+    "profit_share": 0.6852,
+    "gross_profit": 2406322,
+    "oracle_profit": 3511760,
+    "profit_component": 0.5318638888888889,
+    "vp": 0.9651222222222222,
+    "speed": 0.5770777777777778,
+    "crm": 0.8735754985754985,
+    "gates": 30,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 2,
+     "crm_integrity": 4
+    }
+   },
+   {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
+    "label": "DeepSeek-V4.1-Flash-1017-Fast",
+    "family": "DeepSeek",
+    "score": 0.5022,
+    "ci": [
+     0.4067,
+     0.5972
+    ],
+    "pre_gate": 0.6066666666666667,
+    "profit_share": 0.6803,
+    "gross_profit": 2389155,
+    "oracle_profit": 3511760,
+    "profit_component": 0.5247333333333334,
+    "vp": 0.9739194444444444,
+    "speed": 0.6709777777777778,
+    "crm": 0.8868233618233619,
+    "gates": 31,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 3,
+     "crm_integrity": 2
+    }
+   },
+   {
+    "model": "meta-models/Muse-Spark-Open-816B-A42B",
+    "label": "Muse-Spark-Open-816B-A42B",
+    "family": "Other",
+    "score": 0.1633,
+    "ci": [
+     0.095,
+     0.2339
+    ],
+    "pre_gate": 0.5069444444444444,
+    "profit_share": 0.4989,
+    "gross_profit": 1751915,
+    "oracle_profit": 3511760,
+    "profit_component": 0.42603333333333326,
+    "vp": 0.9492916666666666,
+    "speed": 0.4535888888888889,
+    "crm": 0.3174145299145299,
+    "gates": 14,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 22,
+     "retention": 1
+    }
+   },
+   {
+    "model": "moonshotai/Kimi-K3",
+    "label": "Kimi-K3",
+    "family": "Moonshot",
+    "score": 0.2872,
+    "ci": [
+     0.1556,
+     0.44
+    ],
+    "pre_gate": 0.5977777777777777,
+    "profit_share": 0.6784,
+    "gross_profit": 2382462,
+    "oracle_profit": 3511760,
+    "profit_component": 0.524313888888889,
+    "vp": 0.9114083333333334,
+    "speed": 0.6751361111111112,
+    "crm": 0.5679131054131055,
+    "gates": 16,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 16,
+     "policy": 5
+    }
+   },
+   {
+    "model": "moonshotai/Kimi-K3.1-Pro",
+    "label": "Kimi-K3.1-Pro",
+    "family": "Moonshot",
+    "score": 0.5378,
+    "ci": [
+     0.395,
+     0.6683
+    ],
+    "pre_gate": 0.6541666666666667,
+    "profit_share": 0.6147,
+    "gross_profit": 2158606,
+    "oracle_profit": 3511760,
+    "profit_component": 0.5925611111111112,
+    "vp": 0.9788722222222223,
+    "speed": 0.6336083333333333,
+    "crm": 0.9259259259259259,
+    "gates": 29,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 3,
+     "policy": 4
+    }
+   },
+   {
+    "model": "nvidia/GLM-5.3-Flash-NVFP4",
+    "label": "GLM-5.3-Flash-NVFP4",
+    "family": "Z.ai GLM",
+    "score": 0.2025,
+    "ci": [
+     0.1061,
+     0.3086
+    ],
+    "pre_gate": 0.5247222222222222,
+    "profit_share": 0.5512,
+    "gross_profit": 1935527,
+    "oracle_profit": 3511760,
+    "profit_component": 0.46153888888888894,
+    "vp": 0.8246611111111111,
+    "speed": 0.5487277777777778,
+    "crm": 0.663497150997151,
+    "gates": 16,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 12,
+     "policy": 12
+    }
+   },
+   {
+    "model": "thinkingmachines/Inkling-NVFP4",
+    "label": "Inkling-NVFP4",
+    "family": "Other",
+    "score": 0.0033,
+    "ci": [
+     0,
+     0.01
+    ],
+    "pre_gate": 0.003333333333333333,
+    "profit_share": 0,
+    "gross_profit": 0,
+    "oracle_profit": 3511760,
+    "profit_component": 0,
+    "vp": 0.022569444444444444,
+    "speed": 0,
+    "crm": 0,
+    "gates": 36,
+    "cases": 36,
+    "failed_gates": {}
+   },
+   {
+    "model": "thinkingmachines/inkling-2-small",
+    "label": "inkling-2-small",
+    "family": "Other",
+    "score": 0.2411,
+    "ci": [
+     0.1514,
+     0.3306
+    ],
+    "pre_gate": 0.45972222222222225,
+    "profit_share": 0.4947,
+    "gross_profit": 1737385,
+    "oracle_profit": 3511760,
+    "profit_component": 0.35768333333333335,
+    "vp": 0.9295083333333334,
+    "speed": 0.5127305555555556,
+    "crm": 0.5394586894586895,
+    "gates": 20,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 15,
+     "policy": 2
+    }
+   },
+   {
+    "model": "zai-org/GLM-5.3",
+    "label": "GLM-5.3",
+    "family": "Z.ai GLM",
+    "score": 0.3533,
+    "ci": [
+     0.2369,
+     0.4672
+    ],
+    "pre_gate": 0.5952777777777778,
+    "profit_share": 0.5891,
+    "gross_profit": 2068835,
+    "oracle_profit": 3511760,
+    "profit_component": 0.528722222222222,
+    "vp": 0.9360083333333333,
+    "speed": 0.5837555555555556,
+    "crm": 0.8172008547008547,
+    "gates": 23,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 8,
+     "policy": 8
+    }
+   },
+   {
+    "model": "zai-org/GLM-5.3-Flash",
+    "label": "GLM-5.3-Flash",
+    "family": "Z.ai GLM",
+    "score": 0.2658,
+    "ci": [
+     0.1703,
+     0.3744
+    ],
+    "pre_gate": 0.5694444444444444,
+    "profit_share": 0.6946,
+    "gross_profit": 2439305,
+    "oracle_profit": 3511760,
+    "profit_component": 0.507663888888889,
+    "vp": 0.8489472222222222,
+    "speed": 0.609525,
+    "crm": 0.6894586894586895,
+    "gates": 18,
+    "cases": 36,
+    "failed_gates": {
+     "crm_integrity": 11,
+     "policy": 12
+    }
+   },
+   {
+    "model": "zai-org/GLM-5.4",
+    "label": "GLM-5.4",
+    "family": "Z.ai GLM",
+    "score": 0.3839,
+    "ci": [
+     0.2822,
+     0.49
+    ],
+    "pre_gate": 0.5536111111111112,
+    "profit_share": 0.4686,
+    "gross_profit": 1645573,
+    "oracle_profit": 3511760,
+    "profit_component": 0.46815,
+    "vp": 0.9219555555555555,
+    "speed": 0.644425,
+    "crm": 0.9594017094017094,
+    "gates": 25,
+    "cases": 36,
+    "failed_gates": {
+     "policy": 11,
+     "crm_integrity": 2
+    }
+   }
+  ],
+  "families": [
+   "OpenAI",
+   "Anthropic",
+   "Google",
+   "DeepSeek",
+   "Moonshot",
+   "Z.ai GLM",
+   "Qwen",
+   "Other"
+  ],
+  "books": 36
  },
  "v2-pairs": {
   "rows": [

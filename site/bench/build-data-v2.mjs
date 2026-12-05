@@ -19,7 +19,8 @@ import { fileURLToPath } from 'node:url';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const EVAL = path.resolve(SITE, args.includes('--eval') ? args[args.indexOf('--eval') + 1] : 'bench/v2-eval');
-const OUT = path.join(SITE, 'public/bench/v2/data');
+const PAGE = args.includes('--page') ? args[args.indexOf('--page') + 1] : 'v2';
+const OUT = path.join(SITE, PAGE === 'main' ? 'public/bench' : `public/bench/${PAGE}`, 'data');
 const config = JSON.parse(fs.readFileSync(path.join(SITE, 'bench/config-v2.json'), 'utf8'));
 const R = JSON.parse(fs.readFileSync(path.join(EVAL, 'results.json'), 'utf8'));
 const md = fs.readFileSync(path.join(EVAL, 'findings.md'), 'utf8');
@@ -47,6 +48,11 @@ const usd = s => +String(s).replace(/[$,]/g, '');
 
 /* ---------- models ---------- */
 const short = m => m.replace(/^[^/]+\//, '');
+/* provider family for color: seven named families, the labs with one or two models share "Other" */
+const FAMILIES = ['OpenAI', 'Anthropic', 'Google', 'DeepSeek', 'Moonshot', 'Z.ai GLM', 'Qwen', 'Other'];
+const family = m => /^gpt-/.test(m) ? 'OpenAI' : /^claude-/.test(m) ? 'Anthropic' : /^gemini-/.test(m) ? 'Google'
+  : /^deepseek-ai\//.test(m) ? 'DeepSeek' : /^moonshotai\//.test(m) ? 'Moonshot' : /^(zai-org\/|nvidia\/GLM)/.test(m) ? 'Z.ai GLM'
+  : /^Qwen\//.test(m) ? 'Qwen' : 'Other';
 const models = R.models;
 check(models.length === 26, `expected 26 models, found ${models.length}`);
 check(R.episodes.length === 936, `expected 936 episodes, found ${R.episodes.length}`);
@@ -61,7 +67,7 @@ const rows = models.map(m => {
   const eps = epsOf(m.model);
   const mean = f => eps.reduce((a, e) => a + f(e), 0) / eps.length;
   return {
-    model: m.model, label: short(m.model),
+    model: m.model, label: short(m.model), family: family(m.model),
     score: m.mean_score, ci: m.paired_bootstrap_95_ci, pre_gate: m.mean_score_before_gates,
     profit_share: m.gross_profit_oracle_share, gross_profit: m.gross_profit_cents / 100, oracle_profit: m.oracle_profit_cents / 100,
     profit_component: mean(e => (e.score_components || {}).gross_profit || 0),
@@ -194,7 +200,8 @@ const videos = Object.fromEntries(Object.entries(config.videos).map(([k, v]) => 
 const F = {
   generated_from: { dataset: R.dataset, collected_at_utc: R.collected_at_utc, models: models.length, episodes: R.episodes.length },
   'v2-components': { rows: [...rows].sort((a, b) => b.score - a.score), weights: { profit: 0.75, vp: 0.15, speed: 0.10 }, books: 36 },
-  'v2-leaderboard': { rows: [...rows].sort((a, b) => b.score - a.score), baselines, books: 36, pairs: 18 },
+  'v2-leaderboard': { rows: [...rows].sort((a, b) => b.score - a.score), baselines, books: 36, pairs: 18, families: FAMILIES },
+  'v2-scatter': { rows, families: FAMILIES, books: 36 },
   'v2-pairs': { rows: pairs.sort((a, b) => b.delta - a.delta), models: models.length },
   'episode-replay': { default: config.replay_default, episodes },
   videos, pacing_ms: config.pacing_ms

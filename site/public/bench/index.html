@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxygen+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="replay.css">
 <style>
 :root{
   --bg:#161616;
@@ -24,14 +25,17 @@
   --raise:#1d1d1d;
   --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
   --mono:"Oxygen Mono", monospace;
-  --measure:720px;
-  --wide:1240px;
+  --measure:680px;
+  --wide:1100px;
+  --accent:#79a8ff;
+  --surface:#1c1c1c;
   --pad:clamp(20px, 4vw, 48px);
   --ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:400 18px/1.68 var(--font);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);font:400 19px/1.7 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:.2em;text-decoration-thickness:1px;transition:text-decoration-color .2s}
 a:hover{text-decoration-color:currentColor}
 ::selection{background:#fff;color:#000}
@@ -195,6 +199,104 @@ td.n,th.n{text-align:right}
 .msg.act .txt{font:400 13.5px/1.7 var(--mono);color:#cfcfcf;background:#121212}
 .chat .aside{justify-self:center;font-size:13.5px;font-style:italic;color:var(--muted);text-align:center;max-width:80%}
 
+
+/* ---------- hero extras ---------- */
+.sub{margin-top:18px;font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:var(--soft);text-wrap:pretty}
+.sub:empty{display:none}
+.hero-links{margin-top:10px;font-size:15px;color:var(--muted)}
+.hero-links a{color:var(--muted)}
+.hero-media video{display:block;width:100%;height:auto;background:#161616}
+
+/* ---------- writing slots: visible in dev, never rendered in production ---------- */
+.slot{color:#9a8f5c;border:1px dashed #5a5230;border-radius:8px;padding:10px 14px;font-size:15px;font-style:normal;background:rgba(90,82,48,.08)}
+#content .fig .slot{margin-top:14px}
+
+/* ---------- figure cards ---------- */
+#content .fig{margin-top:64px;margin-bottom:64px;background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:22px 26px 20px;position:relative}
+#content .fig + *{margin-top:0}
+.fig-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-right:8px}
+.fig-num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.fig-title{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.fig-body{margin-top:18px;position:relative;font-variant-numeric:tabular-nums}
+.fig-foot{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.fig-caption{font-style:italic;font-size:15.5px;line-height:1.55;color:var(--fg);margin-top:14px}
+.fig-tools{display:flex;justify-content:flex-end;margin-top:12px}
+.fig-tools button{all:unset;cursor:pointer;font-size:13.5px;color:var(--soft);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px}
+.fig-tools button:hover{background:#262626}
+.fig-tools button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fig-data{margin-top:14px;max-height:460px;overflow:auto}
+.fig-data table{font-size:13.5px}
+.fig-data td,.fig-data th{padding:8px 12px;white-space:nowrap}
+.fig-stamp{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;border-radius:16px;z-index:3}
+.fig-stamp b{font-size:clamp(44px,8vw,96px);font-weight:800;letter-spacing:.04em;color:rgba(255,80,80,.17);transform:rotate(-12deg);white-space:nowrap}
+.fig-badge{display:inline-block;font-size:11.5px;font-weight:600;color:#ff8a8a;border:1px solid #ff5050;background:rgba(40,0,0,.8);border-radius:6px;padding:2px 8px;margin-left:auto}
+.fsvg{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
+/* SVG text keeps its white fill when selected, so the page's white selection made it unreadable; charts are not selectable (Show data has the numbers as text) */
+.fsvg text::selection{fill:#000}
+.fsvg .t{fill:var(--fg);font:400 13px var(--font)}
+.fsvg .tk{fill:#a9a9a9;font:400 12px var(--font);font-variant-numeric:tabular-nums}
+.fsvg .vl{fill:var(--fg);font:500 12px var(--font);font-variant-numeric:tabular-nums}
+.fsvg .cd{fill:#0d1626;font:600 12px var(--font);font-variant-numeric:tabular-nums}
+.fsvg text{font-family:var(--font)}
+.fsvg .hit{cursor:default}
+.fsvg .cell,.fsvg .fcell{cursor:pointer}
+.ftip{position:absolute;pointer-events:none;background:#232323;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.5;opacity:0;transform:translate(-50%,calc(-100% - 8px));z-index:6;max-width:300px;font-variant-numeric:tabular-nums}
+.ftip.on{opacity:1}
+.fsum{font-size:15px;color:var(--soft);margin-bottom:12px}
+.fam-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.fam{display:inline-flex;align-items:center;gap:6px;font:500 12.5px var(--font);color:#a9a9a9;background:transparent;border:1px solid #333;border-radius:999px;padding:4px 10px;cursor:pointer}
+.fam i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.fam.on{color:var(--fg);border-color:var(--fg);background:rgba(255,255,255,.06)}
+.fam:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eps{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.eps-h{font-weight:600;margin-bottom:8px}
+.eps-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0}
+.eps-na{color:var(--muted);font-size:13px}
+.eps-open{all:unset;cursor:pointer;font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.fx-h{font-size:13px;color:var(--muted);margin-bottom:8px}
+#content .fx-q{margin:0 0 12px !important;padding-left:14px}
+#content .fx-q p{font-size:15px;line-height:1.5}
+.fx-q cite{font-style:normal;font-size:12px;color:var(--muted)}
+
+/* replay player */
+.rp-controls{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.rp-controls .ib{width:34px;height:34px;border:1px solid var(--line-2);border-radius:8px}
+.rp-scrub{flex:1;min-width:120px;accent-color:#f2f2f2}
+.rp-tt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:86px}
+.rp-controls select{font:inherit;font-size:13px;color:var(--fg);background:#222;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;max-width:100%}
+.rp-pick{flex:1 1 220px;min-width:0}
+.rp-fit{border-radius:10px;border:1px solid var(--line)}
+.rp-src{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* videos */
+.vid{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#161616}
+.vid video,.vid img{display:block;width:100%;height:auto}
+.vid .vplay{all:unset;cursor:pointer;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid #555;display:grid;place-items:center}
+.vid .vplay:focus-visible{outline:2px solid #fff}
+.vid.vertical{max-width:420px;margin:0 auto}
+.vid-alt{margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* contents menu for narrow screens */
+.mtoc{display:none}
+@media (max-width:1180px){
+  .mtoc{display:block;position:sticky;top:0;z-index:30;background:rgba(22,22,22,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1 * var(--pad))}
+  .mtoc button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px var(--pad);font-size:15px}
+  .mtoc button span:first-child{color:var(--muted)}
+  .mtoc button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtoc ol{list-style:none;padding:4px var(--pad) 14px;display:grid;gap:10px;max-height:60vh;overflow:auto}
+  .mtoc a{text-decoration:none;color:var(--muted);font-size:15px}
+  .mtoc a.on{color:var(--fg)}
+}
+@media (max-width:760px){
+  #content .fig{padding:16px 14px 16px}
+  .fx{grid-template-columns:1fr}
+}
+@media (max-width:1180px){
+  h2{scroll-margin-top:72px}
+  .fig{scroll-margin-top:60px}
+}
+
 /* ---------- footer ---------- */
 .end{border-top:1px solid var(--line);padding:36px var(--pad) 44px;font-size:15px;color:var(--muted)}
 .end .row{max-width:var(--wide);margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -227,7 +329,9 @@ td.n,th.n{text-align:right}
   <header class="col hero">
     <p class="date" id="date" data-enter></p>
     <h1 id="title" data-enter="2"></h1>
+    <p class="sub" id="sub" data-enter="2"></p>
     <p class="byline" id="byline" data-enter="3"></p>
+    <p class="hero-links" id="heroLinks" data-enter="3"></p>
   </header>
   <figure class="hero-media" id="heroMedia"></figure>
   <nav class="toc" id="toc" aria-label="Contents"></nav>
@@ -241,6 +345,8 @@ td.n,th.n{text-align:right}
   </div>
 </footer>
 
+<script src="replay.js"></script>
+<script src="figures.js"></script>
 <script>
 /*
   Verity Bench writeup page.
@@ -258,6 +364,12 @@ td.n,th.n{text-align:right}
   const DEMO = new URLSearchParams(location.search).has('demo');
   const SRC = new URL(DEMO ? 'demo/demo.md' : 'writeup.md', pageDir).href;
   const MARK = new URL('favicon.svg', pageDir).href;
+  /* dev shows the [write here] slots; production (the deployed site) hides empty ones. ?prod or ?dev force either. */
+  const Q = new URLSearchParams(location.search);
+  const DEV = Q.has('dev') || (!Q.has('prod') && /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]|bench\.local)$/.test(location.hostname));
+  const SLOT = /^\[write[^\]]*\]$/i;
+  const DATA = fetch(new URL('data/figures.json', pageDir).href, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const MEDIA = fetch(new URL('media/manifest.json', pageDir).href, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
   /* ================= inline markdown ================= */
   const inline = s => {
@@ -321,6 +433,7 @@ td.n,th.n{text-align:right}
     const flush = () => {
       if (!para.length) return;
       const t = para.join(' ');
+      if (SLOT.test(t.trim())) { if (DEV) out.push(`<p class="slot">${esc(t.trim())}</p>`); para = []; return; }
       const whole = /^\*[^*][\s\S]*[^*]\*$/.test(t) || /^_[^_][\s\S]*_$/.test(t);
       out.push(whole ? `<p class="note">${inline(t.slice(1, -1))}</p>` : `<p>${inline(t)}</p>`);
       para = [];
@@ -378,6 +491,15 @@ td.n,th.n{text-align:right}
         while (i < lines.length && lines[i].trim().startsWith('|')) buf.push(lines[i++]);
         out.push(table(buf));
         continue;
+      }
+      if ((m = t.match(/^<Figure\b([^>]*?)\/?>$/))) {
+        flush();
+        const attrs = {};
+        m[1].replace(/(\w+)="([^"]*)"/g, (_, k, v) => { attrs[k] = v; });
+        const id = 'fig' + (++figN);
+        pending.push({ id, lang: 'figure', attrs });
+        out.push(`<div class="mount" id="${id}"></div>`);
+        i++; continue;
       }
       if (t.startsWith('<')) {
         flush(); const buf = [];
@@ -856,6 +978,115 @@ td.n,th.n{text-align:right}
     show(tabs[0]);
   };
 
+
+  /* ================= <Figure id="..." /> cards ================= */
+  let figNo = 0;
+  const VIDEO = { v1: { name: 'v1', title: 'One sales book, start to finish' }, 'v1-vertical': { name: 'v1-vertical', vertical: true }, v2: { name: 'v2' }, v3: { name: 'v3' } };
+  const slotOr = (txt, marker) => txt ? `<p class="fig-caption">${inline(txt)}</p>` : DEV ? `<p class="slot">${marker}</p>` : '';
+  const tableHtml = t => '<div class="tablewrap"><table><thead><tr>' + t.head.map((h, c) => `<th${c ? ' class="n"' : ''}>${esc(h)}</th>`).join('') + '</tr></thead><tbody>' +
+    t.rows.map(r => '<tr>' + r.map((v, c) => `<td${c ? ' class="n"' : ''}>${esc(v)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+  let replayPlayer = null, replayCard = null;
+  document.addEventListener('bench:replay', e => {
+    if (!replayPlayer) return;
+    replayPlayer.open(e.detail.id);
+    replayCard.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  const videoHtml = (v, label) => {
+    const src = u => esc(new URL(u, pageDir).href);
+    const poster = src(v.poster);
+    if (reduce) return `<div class="vid${v.height > v.width ? ' vertical' : ''}"><img src="${poster}" alt="${esc(label)}, still frame" loading="lazy"><button class="vplay" type="button" aria-label="Play video"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></button></div>`;
+    return `<div class="vid${v.height > v.width ? ' vertical' : ''}"><video muted loop playsinline preload="none" poster="${poster}" data-webm="${src(v.webm)}" data-mp4="${src(v.mp4)}" aria-label="${esc(label)}" width="${v.width}" height="${v.height}"></video></div>`;
+  };
+  /* lazy: sources are attached when the video comes near the viewport, and it plays only while visible */
+  const vio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.dataset.loaded) { v.innerHTML = `<source src="${v.dataset.webm}" type="video/webm"><source src="${v.dataset.mp4}" type="video/mp4">`; v.dataset.loaded = 1; v.load(); }
+      v.play().catch(() => {});
+    } else v.pause();
+  }), { rootMargin: '200px 0px' }) : null;
+  const wireVideo = root => {
+    root.querySelectorAll('video[data-mp4]').forEach(v => { if (vio) vio.observe(v); else { v.innerHTML = `<source src="${v.dataset.mp4}" type="video/mp4">`; v.autoplay = true; } });
+    root.querySelectorAll('.vplay').forEach(b => b.addEventListener('click', () => {
+      const box = b.parentElement, img = box.querySelector('img');
+      const v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.muted = true; v.poster = img.src;
+      v.innerHTML = `<source src="${b.dataset.webm}" type="video/webm"><source src="${b.dataset.mp4}" type="video/mp4">`;
+      box.replaceChildren(v); v.play().catch(() => {});
+    }));
+  };
+
+  const mountFigure = async (el, attrs) => {
+    const id = attrs.id || '';
+    const n = ++figNo;
+    const card = document.createElement('figure');
+    card.className = 'fig wide';
+    card.id = 'figure-' + id;
+    card.innerHTML = `<div class="fig-head"><span class="fig-num">Figure ${n}</span><span class="fig-title"></span></div><div class="fig-body"></div><div class="fig-foot"></div>${slotOr(attrs.caption, '[write caption]')}<div class="fig-tools" hidden><button type="button" aria-expanded="false">Show data</button></div><div class="fig-data" hidden></div>`;
+    el.replaceWith(card);
+    const body = card.querySelector('.fig-body'), foot = card.querySelector('.fig-foot');
+    const [F, M] = await Promise.all([DATA, MEDIA]);
+    const stamp = on => { if (on && !card.querySelector('.fig-stamp')) { card.insertAdjacentHTML('beforeend', '<div class="fig-stamp" aria-hidden="true"><b>SAMPLE DATA</b></div>'); card.querySelector('.fig-head').insertAdjacentHTML('beforeend', '<span class="fig-badge">SAMPLE DATA</span>'); } };
+    const setTitle = t => { card.querySelector('.fig-title').innerHTML = inline(attrs.title || t || id); };
+
+    if (VIDEO[id]) {
+      const v = M[VIDEO[id].name];
+      setTitle(v ? v.title : '');
+      if (!v) { body.innerHTML = `<p class="placeholder">Video ${esc(id)} has not been rendered. Run <code>npm run figures</code>.</p>`; return; }
+      body.innerHTML = videoHtml(v, v.title || id);
+      if (reduce) { const b = body.querySelector('.vplay'); b.dataset.mp4 = new URL(v.mp4, pageDir).href; b.dataset.webm = new URL(v.webm, pageDir).href; }
+      wireVideo(body);
+      foot.textContent = `${v.seconds} s, ${v.width}x${v.height}. Rendered from the replay of ${v.episodes.join(' and ')}.`;
+      stamp(v.sample);
+      return;
+    }
+    if (!F) { body.innerHTML = '<p class="placeholder">data/figures.json is missing. Run <code>npm run figures</code>.</p>'; return; }
+    if (id === 'episode-replay') {
+      setTitle('Episode replay');
+      replayCard = card;
+      const tools = card.querySelector('.fig-tools'), btn = tools.querySelector('button'), dataEl = card.querySelector('.fig-data');
+      const logTable = ep => ({ head: ['#', 'Time (UTC)', 'Action', 'Account', 'Detail'], rows: ep.events.map(e => [e.seq, (e.at || '').replace('T', ' ').replace(':00Z', ''), e.type, e.account_id || '',
+        e.type === 'ask' ? `${e.topic}: ${e.answer}` : e.type === 'quote_attempt' ? `${e.quote_id} ${e.quantity} x ${e.sku} at $${(e.unit_price_cents / 100).toLocaleString('en-US')}, ${e.outcome}${e.reason ? ' (' + e.reason + ')' : ''}`
+          : e.type === 'order_signed' ? `${e.order_id} $${(e.order_total_cents / 100).toLocaleString('en-US')}` : e.type === 'crm_update' ? `${e.stage}: ${e.next_step || ''}` : '']) });
+      let current = null;
+      replayPlayer = BenchReplay.player(body, F['episode-replay'], { base: new URL('data/', pageDir).href, pacing: F.pacing_ms,
+        onLoad: ep => { current = ep; if (!dataEl.hidden) dataEl.innerHTML = tableHtml(logTable(ep)); } });
+      foot.textContent = 'Every panel is computed from the episode log at the current time. Click a long message to open it. Show data lists the log.';
+      tools.hidden = false;
+      btn.addEventListener('click', () => {
+        const open = dataEl.hidden;
+        if (open && current) dataEl.innerHTML = tableHtml(logTable(current));
+        dataEl.hidden = !open;
+        btn.textContent = open ? 'Hide data' : 'Show data';
+        btn.setAttribute('aria-expanded', open);
+      });
+      return;
+    }
+    if (!BenchFigures.has(id)) { body.innerHTML = `<p class="placeholder">Unknown figure id "${esc(id)}".</p>`; return; }
+    let out = null, w = 0;
+    const draw = () => {
+      const width = Math.round(body.clientWidth);
+      if (!width || Math.abs(width - w) < 2) return;
+      w = width;
+      out = BenchFigures.render(id, body, F, { width });
+    };
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(body);
+    setTitle(out.title);
+    foot.textContent = out.foot || '';
+    stamp(out.sample);
+    const tools = card.querySelector('.fig-tools'), btn = tools.querySelector('button'), dataEl = card.querySelector('.fig-data');
+    tools.hidden = !out.table;
+    btn.addEventListener('click', () => {
+      const open = dataEl.hidden;
+      if (open && !dataEl.innerHTML) dataEl.innerHTML = tableHtml(out.table);
+      dataEl.hidden = !open;
+      btn.textContent = open ? 'Hide data' : 'Show data';
+      btn.setAttribute('aria-expanded', open);
+    });
+  };
+
   /* ================= page ================= */
   const render = md => {
     const [meta, body] = parseFront(md.replace(/\r\n/g, '\n'));
@@ -865,29 +1096,50 @@ td.n,th.n{text-align:right}
     $('title').innerHTML = inline(title);
     $('date').innerHTML = meta.date ? inline(meta.date) : '';
     $('byline').innerHTML = meta.byline ? inline(meta.byline) : '';
+    $('sub').innerHTML = meta.subtitle ? inline(meta.subtitle) : DEV ? '<span class="slot">[write subtitle]</span>' : '';
+    if (meta.site) $('heroLinks').innerHTML = `<a href="${esc(meta.site)}" target="_blank" rel="noopener">${esc(meta.site_name || meta.site)}</a>`;
     document.title = title.replace(/[*_]/g, '');
     if (meta.dek) document.querySelector('meta[name="description"]').content = meta.dek;
     if (meta.site) $('site').href = meta.site;
     if (meta.site_name) $('site').textContent = meta.site_name;
-    if (meta.hero) {
+    if (meta.hero && /^v\d/.test(meta.hero)) {
+      /* a rendered video by name, e.g. "v1-loop": muted, looping, lazy; a poster with a play button under reduced motion */
+      MEDIA.then(M => {
+        const [k, part] = meta.hero.split('-');
+        const v = M[k] && (part ? M[k][part] : M[k]);
+        if (!v) return;
+        const full = { ...v, width: M[k].width, height: M[k].height };
+        $('heroMedia').innerHTML = videoHtml(full, meta.hero_alt || M[k].title || '');
+        if (reduce) { const b = $('heroMedia').querySelector('.vplay'); b.dataset.mp4 = new URL(v.mp4, pageDir).href; b.dataset.webm = new URL(v.webm, pageDir).href; }
+        wireVideo($('heroMedia'));
+      });
+    } else if (meta.hero) {
       const u = new URL(meta.hero, SRC).href;
       $('heroMedia').innerHTML = /\.(mp4|webm|mov)$/i.test(meta.hero)
         ? `<video src="${esc(u)}" controls playsinline preload="metadata"${meta.poster ? ` poster="${esc(new URL(meta.poster, SRC).href)}"` : ''}></video>`
         : `<img src="${esc(u)}" alt="${esc(meta.hero_alt || '')}">`;
     }
 
-    $('content').innerHTML = html;
+    $('content').innerHTML = (heads.length >= 2 ? '<nav class="mtoc" id="mtoc" aria-label="Contents"></nav>' : '') + html;
     pending.splice(0).forEach(p => {
       const el = $(p.id);
       if (!el) return;
       if (p.lang === 'chart') mountChart(el, p.body);
       else if (p.lang === 'compare') mountCompare(el, p.body, SRC);
+      else if (p.lang === 'figure') mountFigure(el, p.attrs);
       else mountTranscript(el, p.body);
     });
 
     /* contents rail, with the current section lit */
     if (heads.length >= 2) {
       $('toc').innerHTML = '<ol>' + heads.map(h => `<li><a href="#${h.id}">${h.txt}</a></li>`).join('') + '</ol>';
+      /* narrow screens: a sticky menu at the top naming the current section */
+      const mt = $('mtoc');
+      mt.innerHTML = `<button type="button" aria-expanded="false"><span>Contents</span><span class="cur"></span></button><ol hidden>${heads.map(h => `<li><a href="#${h.id}">${h.txt}</a></li>`).join('')}</ol>`;
+      const mb = mt.querySelector('button'), ml = mt.querySelector('ol');
+      mb.addEventListener('click', () => { ml.hidden = !ml.hidden; mb.setAttribute('aria-expanded', !ml.hidden); });
+      ml.addEventListener('click', e => { if (e.target.closest('a')) { ml.hidden = true; mb.setAttribute('aria-expanded', false); } });
+      const mlinks = [...ml.querySelectorAll('a')];
       const links = [...$('toc').querySelectorAll('a')];
       const hs = heads.map(h => $(h.id));
       const toc = $('toc'), list = toc.querySelector('ol');
@@ -899,8 +1151,19 @@ td.n,th.n{text-align:right}
         });
         toc.classList.toggle('hide', over);
         let k = 0;
-        hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) k = i; });
+        /* the current section is the last heading that has reached the top band; a short section stays current
+           even when the next heading is already on screen */
+        const line = Math.min(140, innerHeight * .35);
+        /* pad the end of the page just enough that the last heading can scroll up to the line, so short closing
+           sections still get highlighted; the pad shrinks to nothing once those sections have text */
+        const content = $('content'), extra = +content.dataset.extra || 0;
+        const tail = content.getBoundingClientRect().bottom - extra - hs[hs.length - 1].getBoundingClientRect().top;
+        const need = Math.max(0, Math.ceil(innerHeight - line + 24 - tail));
+        if (Math.abs(need - extra) > 2) { content.dataset.extra = need; content.style.paddingBottom = `calc(120px + ${need}px)`; }
+        hs.forEach((h, i) => { if (h.getBoundingClientRect().top < line) k = i; });
         links.forEach((a, i) => a.classList.toggle('on', i === k));
+        mlinks.forEach((a, i) => a.classList.toggle('on', i === k));
+        mt.querySelector('.cur').innerHTML = hs[0].getBoundingClientRect().top < line ? heads[k].txt : '';
       };
       addEventListener('scroll', spy, { passive: true });
       spy();

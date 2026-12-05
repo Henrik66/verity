@@ -230,7 +230,9 @@ td.n,th.n{text-align:right}
 .fig-stamp{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;border-radius:16px;z-index:3}
 .fig-stamp b{font-size:clamp(44px,8vw,96px);font-weight:800;letter-spacing:.04em;color:rgba(255,80,80,.17);transform:rotate(-12deg);white-space:nowrap}
 .fig-badge{display:inline-block;font-size:11.5px;font-weight:600;color:#ff8a8a;border:1px solid #ff5050;background:rgba(40,0,0,.8);border-radius:6px;padding:2px 8px;margin-left:auto}
-.fsvg{display:block;width:100%;height:auto;overflow:visible}
+.fsvg{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
+/* SVG text keeps its white fill when selected, so the page's white selection made it unreadable; charts are not selectable (Show data has the numbers as text) */
+.fsvg text::selection{fill:#000}
 .fsvg .t{fill:var(--fg);font:400 13px var(--font)}
 .fsvg .tk{fill:#a9a9a9;font:400 12px var(--font);font-variant-numeric:tabular-nums}
 .fsvg .vl{fill:var(--fg);font:500 12px var(--font);font-variant-numeric:tabular-nums}
