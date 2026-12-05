@@ -71,14 +71,15 @@
       s = clone(s);
       const e = it.e, acct = e.account_id;
       const push = m => { m.item = it.i; msgs.push(m); };
+      const tick = ev => { s.calls = ev && ev.call != null ? ev.call : s.calls + 1; };
       if (e.at) s.at = Date.parse(e.at);
       if (acct) s.active = acct;
       if (it.type === 'ask') {
-        s.calls++;
+        tick(e);
         push({ kind: 'act', html: `<b>Discovery</b> · ${esc(acct)} ${esc(name(acct))} · ${esc(e.topic)}` });
         push({ kind: 'buyer', who: name(acct), text: e.answer || '' });
       } else if (it.type === 'quote_attempt') {
-        s.calls++;
+        tick(e);
         const c = cat[e.sku] || { name: e.sku, list: e.unit_price_cents, cost: 0 };
         const q = { id: e.quote_id, acct, sku: c.name, qty: e.quantity, price: e.unit_price_cents, list: c.list, cost: c.cost, outcome: e.outcome, reason: e.reason, policy: e.policy_violation };
         q.discount = c.list ? 1 - q.price / c.list : 0;
@@ -104,17 +105,17 @@
         push({ kind: 'act', key: true, html: `<b>Order ${esc(e.order_id)} signed</b> · ${esc(name(acct))} · ${money(e.order_total_cents)}` });
       } else if (it.type === 'crm_update' || it.type === 'crm_group') {
         it.events.forEach(g => {
-          s.calls++;
+          tick(g);
           s.accounts[g.account_id].stage = g.stage;
           s.accounts[g.account_id].next = g.next_step || '';
         });
         if (it.type === 'crm_group') { s.active = null; push({ kind: 'act', html: `<b>CRM</b> · ${it.events.length} accounts updated` }); }
         else push({ kind: 'act', html: `<b>CRM</b> · ${esc(acct)} ${esc(name(acct))} → ${esc(human(e.stage))}` });
       } else if (it.type === 'finished') {
-        s.calls++; s.active = null;
+        tick(e); s.active = null;
         push({ kind: 'act', key: true, html: '<b>Finished</b> · VP report submitted' });
       } else {
-        s.calls++;
+        tick(e);
         const human = v => String(v == null ? '' : v).replace(/_/g, ' ');
         const html = it.type === 'wait' ? `<b>Wait</b> · ${e.steps || 1} clock step${e.steps > 1 ? 's' : ''}`
           : it.type === 'action_rejected' ? `<b>Rejected</b> · ${esc(human(e.tool))}${e.error ? ': ' + esc(human(e.error)) : ''}`
@@ -124,6 +125,8 @@
       }
       s.msgCount = msgs.length;
       s.stepsUsed = Math.round((s.at - start) / stepMs);
+      /* calls after the last logged event (invalid actions) still count toward the limit */
+      if (it === items[items.length - 1] && ep.tool_calls) s.calls = Math.max(s.calls, ep.tool_calls);
       snaps.push(s);
     });
     return { msgs, snaps, start, end: start + sc.clock.max_steps * stepMs, name };

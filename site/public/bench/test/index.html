@@ -1147,6 +1147,12 @@ td.n,th.n{text-align:right}
         /* the current section is the last heading that has reached the top band; a short section stays current
            even when the next heading is already on screen */
         const line = Math.min(140, innerHeight * .35);
+        /* pad the end of the page just enough that the last heading can scroll up to the line, so short closing
+           sections still get highlighted; the pad shrinks to nothing once those sections have text */
+        const content = $('content'), extra = +content.dataset.extra || 0;
+        const tail = content.getBoundingClientRect().bottom - extra - hs[hs.length - 1].getBoundingClientRect().top;
+        const need = Math.max(0, Math.ceil(innerHeight - line + 24 - tail));
+        if (Math.abs(need - extra) > 2) { content.dataset.extra = need; content.style.paddingBottom = `calc(120px + ${need}px)`; }
         hs.forEach((h, i) => { if (h.getBoundingClientRect().top < line) k = i; });
         links.forEach((a, i) => a.classList.toggle('on', i === k));
         mlinks.forEach((a, i) => a.classList.toggle('on', i === k));

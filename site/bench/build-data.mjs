@@ -244,6 +244,25 @@ for (const dir of RUN_ROOTS.flatMap(findRuns)) {
   if (!sc) { problems.push(`${dir}: no scenario.json for ${run.case_id}; skipped`); continue; }
   const events = (readMaybe(path.join(dir, 'events.jsonl')) || '').split('\n').filter(Boolean).map(l => JSON.parse(l));
   const vp = readMaybe(path.join(dir, 'vp_report.json'), true);
+  /* events.jsonl leaves out invalid actions (and get_book), so number each event by its tool call in trace.jsonl */
+  const trace = (readMaybe(path.join(dir, 'trace.jsonl')) || '').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  if (trace.length) {
+    const TOOL = { ask: 'ask', quote_attempt: 'quote', crm_update: 'update_account', wait: 'wait', finished: 'finish', note_saved: 'save_note' };
+    let p = 0, ok = true, last = 0;
+    for (const e of events) {
+      if (e.type === 'order_signed' || e.type === 'scenario_event') { e.call = last || undefined; continue; }
+      const tool = e.type === 'action_rejected' ? e.tool : TOOL[e.type];
+      const rejected = e.type === 'action_rejected';
+      while (p < trace.length) {
+        const t = trace[p], st = (t.response || {}).status;
+        if (t.action && t.action.tool === tool && (st === 'error') === rejected && st !== 'invalid_action') break;
+        p++;
+      }
+      if (p >= trace.length) { ok = false; break; }
+      e.call = last = p + 1; p++;
+    }
+    if (!ok) { events.forEach(e => delete e.call); warnings.push(`${dir}: events do not line up with trace.jsonl; actions counted from the event log`); }
+  }
   const id = `${run.case_id}/${run.seller_model}/${run.feedback_mode}`;
   const cat = Object.fromEntries(sc.catalog.map(c => [c.sku, c]));
 
@@ -278,7 +297,7 @@ for (const dir of RUN_ROOTS.flatMap(findRuns)) {
   }
   const ep = {
     id, case_id: run.case_id, seller_model: run.seller_model, feedback_mode: run.feedback_mode,
-    finished: run.finished, reference: run.seller_model === 'reference-trace',
+    finished: run.finished, tool_calls: run.tool_calls || null, reference: run.seller_model === 'reference-trace',
     source: path.relative(SITE, dir),
     scenario: {
       setting: sc.setting, variant_of: sc.variant_of || null,
@@ -296,7 +315,7 @@ for (const dir of RUN_ROOTS.flatMap(findRuns)) {
   const file = `episodes/${slugId(id)}.json`;
   fs.writeFileSync(path.join(OUT, file), JSON.stringify(ep));
   episodes.push({ id, file, case_id: run.case_id, seller_model: run.seller_model, feedback_mode: run.feedback_mode, reference: ep.reference,
-    revenue: rev, gross_profit: gp, orders: events.filter(e => e.type === 'order_signed').length, calls: events.filter(e => e.type !== 'order_signed').length });
+    revenue: rev, gross_profit: gp, orders: events.filter(e => e.type === 'order_signed').length, calls: run.tool_calls || events.filter(e => e.type !== 'order_signed').length });
 }
 
 /* videos: configured episodes when present, else the fallback, stamped as sample */

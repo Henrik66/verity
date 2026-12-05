@@ -58,21 +58,15 @@ TEXT
 
 [write here]
 
-<Figure id="episode-replay" caption="" />
-
 ## What varies across tasks
 
 [write here]
-
-<Figure id="scenario-breakdown" caption="" />
 
 ## How we grade
 
 [write here]
 
 <Figure id="score-components" caption="" />
-
-<Figure id="vp-audit" caption="" />
 
 ## Results
 
@@ -84,23 +78,15 @@ TEXT
 
 [write here]
 
-<Figure id="paired-variants" caption="" />
-
-<Figure id="v2" caption="" />
-
 ## Can sellers learn from feedback?
 
 [write here]
 
 <Figure id="feedback-experiment" caption="" />
 
-<Figure id="v3" caption="" />
-
 ## Where sellers fail
 
 [write here]
-
-<Figure id="failure-modes" caption="" />
 
 ## Limitations
 
@@ -110,4 +96,3 @@ TEXT
 
 [write here]
 
-<Figure id="smoke-scores" caption="" />
