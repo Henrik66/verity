@@ -28,6 +28,8 @@ WRITING SLOTS
 
 You can access VerityBench here: [https://github.com/Henrik66/veritybench/](https://github.com/Henrik66/veritybench/)
 
+**Note:** The runs for non-open-weights models here were run locally in Docker. They have been rerun in Valkyrie, but the results here reflect information from the Docker runs.
+
 ## Introduction
 
 VerityBench is a benchmark for evaluating sales agents on how they allocate limited inventory across competing opportunities and time pressure, maximize profitability, and accurately report their results.
