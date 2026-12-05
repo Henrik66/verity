@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writeup</title>
+<meta name="description" content="">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0d0d0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e3a04f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Oxygen+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d0d0b;
+  --paper:#f2ede2;
+  --ink:#1b1a16;
+  --ink-soft:#5d584c;
+  --rule:rgba(27,26,22,.16);
+  --glow:#e3a04f;
+  --ember:#d2583a;
+  --sea:#2c6b61;
+  --cream:#f6eedd;
+  --display:"Instrument Serif", "Times New Roman", serif;
+  --serif:"Newsreader", Georgia, serif;
+  --sans:"Instrument Sans", system-ui, sans-serif;
+  --mono:"Oxygen Mono", monospace;
+  --pad:clamp(22px, 5vw, 80px);
+  --measure:680px;
+  --wide:960px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 19px/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;transition:color .25s}
+a:hover{color:var(--ember)}
+::selection{background:var(--glow);color:var(--night)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--glow);color:var(--night);padding:10px 14px;font:500 15px var(--sans);z-index:100}
+.skip:focus{top:12px}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--glow);z-index:60}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;min-height:92svh;background:var(--night);color:var(--cream);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(56px,9vh,110px)}
+.hero-in{width:100%;max-width:1240px;margin:0 auto;position:relative;padding-top:40px}
+.hero-in::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(246,238,221,.28);transform:scaleX(0);transform-origin:0 50%;animation:rule 1.6s var(--ease) .1s forwards}
+@keyframes rule{to{transform:scaleX(1)}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w > span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+h1{font:400 clamp(60px,11vw,190px)/.9 var(--display);letter-spacing:-.02em;max-width:11ch;text-wrap:balance}
+h1 em{color:var(--glow)}
+.dek{font:300 clamp(19px,1.7vw,24px)/1.5 var(--serif);max-width:36ch;margin-top:32px;color:rgba(246,238,221,.84)}
+.byline{margin-top:28px;font:400 16px/1.5 var(--sans);color:rgba(246,238,221,.6)}
+.byline:empty,.dek:empty{display:none}
+[data-enter]{opacity:0;transform:translateY(16px);animation:enter 1.2s var(--ease) forwards}
+[data-enter="2"]{animation-delay:.7s}[data-enter="3"]{animation-delay:.85s}
+@keyframes enter{to{opacity:1;transform:none}}
+
+/* ---------- chapters ---------- */
+.chapter{padding:clamp(80px,11vw,150px) var(--pad)}
+.chapter + .chapter:not(.dark){border-top:1px solid var(--rule)}
+.chapter.dark + .chapter{border-top:0}
+.chapter.dark{background:var(--night);color:var(--cream)}
+.inner{max-width:var(--measure);margin:0 auto}
+.inner > *{max-width:var(--measure)}
+.inner > .wide{max-width:var(--wide);width:min(var(--wide), calc(100vw - 2 * var(--pad)));margin-left:50%;transform:translateX(-50%)}
+
+.head{position:relative;margin-bottom:40px}
+.num{font:italic 400 clamp(56px,6vw,92px)/.8 var(--display);color:var(--ember);position:absolute;right:calc(100% + 56px);top:.12em;white-space:nowrap}
+.dark .num{color:var(--glow)}
+h2{font:400 clamp(38px,4.8vw,66px)/1.02 var(--display);letter-spacing:-.01em;text-wrap:balance}
+h2 em,h3 em{color:var(--ember)}
+.dark h2 em{color:var(--glow)}
+h3{font:400 clamp(26px,2.4vw,34px)/1.15 var(--display);margin:56px 0 16px}
+h4{font:600 17px/1.4 var(--sans);margin:36px 0 10px}
+
+.inner > p,.inner li{color:inherit}
+.dark .inner > p,.dark li{color:rgba(246,238,221,.86)}
+.inner > * + *{margin-top:1.05em}
+.inner > h3 + *,.inner > h4 + *{margin-top:0}
+.intro .inner > p.drop{font-size:clamp(21px,1.9vw,26px);line-height:1.5;font-weight:300}
+.intro .inner > p.drop::first-letter{font:400 4.1em/.8 var(--display);float:left;margin:.06em .1em 0 0;color:var(--ember)}
+strong{font-weight:600}
+ul,ol{padding-left:1.25em}
+li + li{margin-top:.55em}
+li::marker{color:var(--ember)}
+.dark li::marker{color:var(--glow)}
+ol li::marker{font:italic 400 1.1em var(--display)}
+code{font:400 .84em var(--mono);background:rgba(27,26,22,.07);padding:.1em .35em;border-radius:3px}
+.dark code{background:rgba(246,238,221,.1)}
+pre{background:var(--night);color:#e9e2cf;border-radius:6px;padding:24px 26px;overflow-x:auto;font:400 14.5px/1.7 var(--mono)}
+pre code{background:none;padding:0;font-size:inherit}
+.dark pre{background:rgba(246,238,221,.06);border:1px solid rgba(246,238,221,.14)}
+hr{border:0;height:1px;background:var(--rule);margin:56px 0 !important}
+.dark hr{background:rgba(246,238,221,.16)}
+
+/* pull quote from > */
+blockquote{margin:56px 0 !important;padding:0;border:0}
+blockquote p{font:400 clamp(30px,3.4vw,48px)/1.12 var(--display);text-wrap:balance}
+blockquote p + p{margin-top:.5em}
+blockquote em{color:var(--ember)}
+.dark blockquote em{color:var(--glow)}
+
+/* figures */
+figure img{display:block;width:100%;height:auto;border-radius:6px}
+
+/* tables */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:400 16px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;padding:12px 16px 12px 0;border-bottom:1.5px solid currentColor}
+td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.dark td{border-color:rgba(246,238,221,.16)}
+td.n,th.n{text-align:right}
+
+/* ```stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--rule)}
+.dark .stats{border-color:rgba(246,238,221,.16)}
+.stat{padding:26px 24px 8px 0}
+.stat + .stat{padding-left:24px;border-left:1px solid var(--rule)}
+.dark .stat + .stat{border-color:rgba(246,238,221,.16)}
+.stat .v{font:400 clamp(44px,5vw,72px)/1 var(--display);font-variant-numeric:tabular-nums}
+.stat .l{font:400 16px/1.4 var(--sans);margin-top:10px;color:var(--ink-soft)}
+.dark .stat .l{color:rgba(246,238,221,.62)}
+
+/* ```bars */
+.bars .t{font:500 17px var(--sans);margin-bottom:18px}
+.bar{display:grid;grid-template-columns:minmax(110px,200px) 1fr auto;gap:18px;align-items:center;padding:10px 0;font:400 16px var(--sans)}
+.bar .track{height:14px;background:rgba(27,26,22,.07);border-radius:2px;overflow:hidden}
+.dark .bar .track{background:rgba(246,238,221,.08)}
+.bar .fill{height:100%;width:var(--w);background:var(--ink);border-radius:2px;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.dark .bar .fill{background:var(--cream)}
+.bar.hi .fill{background:var(--ember)}
+.dark .bar.hi .fill{background:var(--glow)}
+.bars.in .fill{transform:scaleX(1)}
+.bar .val{font-variant-numeric:tabular-nums;font-weight:500;min-width:60px;text-align:right}
+
+/* end */
+.end{background:var(--night);color:rgba(246,238,221,.7);padding:48px var(--pad);font:400 16px var(--sans);position:relative;overflow:hidden;isolation:isolate}
+.end .row{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.end a{text-decoration:none}
+.end a:hover{color:var(--glow)}
+
+.notice{max-width:var(--measure);margin:0 auto;padding:120px var(--pad);font:400 17px var(--sans);color:var(--ink-soft)}
+
+@media (max-width:1100px){
+  .num{position:static;display:block;margin-bottom:14px;font-size:56px}
+}
+@media (max-width:640px){
+  body{font-size:18px}
+  .stat,.stat + .stat{padding:22px 0 10px;border-left:0}
+  .stat + .stat{border-top:1px solid var(--rule)}
+  .bar{grid-template-columns:1fr auto;gap:6px 14px}
+  .bar .track{grid-column:1 / -1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-enter]{opacity:1;transform:none}
+  .w > span,.hero-in::before{transform:none}
+  .bar .fill{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the writeup</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1 id="title"></h1>
+    <p class="dek" id="dek" data-enter="2"></p>
+    <p class="byline" id="byline" data-enter="3"></p>
+  </div>
+</header>
+
+<main id="content"></main>
+
+<footer class="end">
+  <div class="row">
+    <a id="site" href="https://frontieraievals.com">Frontier AI Evals</a>
+    <a href="#content">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/*
+  Renders writeup.md (same folder) into this page.
+  Syntax is documented at the top of writeup.md.
+*/
+(() => {
+  /* writeup.md sits beside this page, whether it is opened as /bench, /bench/, /bench/index.html or bench.verity.garden/ */
+  const SRC = new URL('writeup.md', location.href.replace(/[?#].*$/, '').replace(/\/(index\.html)?$/, '') + '/').href;
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const roman = n => ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n - 1] || String(n);
+
+  const inline = s => {
+    const codes = [];
+    s = esc(s).replace(/`([^`]+)`/g, (_, c) => (codes.push(c), `\u0000${codes.length - 1}\u0000`));
+    s = s
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+        const ext = /^https?:/.test(u);
+        return `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
+      })
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
+      .replace(/(^|\W)_([^_]+)_(?=\W|$)/g, '$1<em>$2</em>');
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+  };
+
+  const parseFront = text => {
+    const meta = {};
+    const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+    if (!m) return [meta, text];
+    m[1].split('\n').forEach(l => {
+      const i = l.indexOf(':');
+      if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim();
+    });
+    return [meta, text.slice(m[0].length)];
+  };
+
+  const num = v => parseFloat(String(v).replace(/[^0-9.\-]/g, '')) || 0;
+
+  const fenced = (lang, body) => {
+    const rows = body.split('\n').filter(l => l.trim());
+    if (lang === 'stats') {
+      return '<div class="stats wide">' + rows.map(r => {
+        const [l, v] = r.split('|').map(x => x.trim());
+        return `<div class="stat"><div class="v">${inline(v || '')}</div><div class="l">${inline(l || '')}</div></div>`;
+      }).join('') + '</div>';
+    }
+    if (lang === 'bars') {
+      let title = '';
+      const data = [];
+      rows.forEach(r => {
+        if (/^title:/i.test(r)) { title = r.replace(/^title:/i, '').trim(); return; }
+        const [l, v] = r.split('|').map(x => x.trim());
+        const hi = l.startsWith('*') && l.endsWith('*');
+        data.push({ l: hi ? l.slice(1, -1) : l, v, hi });
+      });
+      const max = Math.max(...data.map(d => num(d.v)), 1);
+      return '<div class="bars wide">' + (title ? `<div class="t">${inline(title)}</div>` : '') + data.map(d =>
+        `<div class="bar${d.hi ? ' hi' : ''}"><span>${inline(d.l)}</span><div class="track"><div class="fill" style="--w:${(num(d.v) / max * 100).toFixed(2)}%"></div></div><span class="val">${esc(d.v)}</span></div>`
+      ).join('') + '</div>';
+    }
+    return `<pre class="wide"><code>${esc(body)}</code></pre>`;
+  };
+
+  /* wrap each word of the title so it can rise out of a mask */
+  const splitWords = el => {
+    let k = 0;
+    const walk = node => [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const inner = document.createElement('span'); inner.textContent = part;
+          inner.style.animationDelay = (0.15 + k++ * 0.09).toFixed(2) + 's';
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        c.replaceWith(frag);
+      } else walk(c);
+    });
+    walk(el);
+    el.setAttribute('aria-label', el.textContent);
+  };
+
+  const render = md => {
+    const [meta, body] = parseFront(md.replace(/\r\n/g, '\n'));
+    const lines = body.replace(/<!--[\s\S]*?-->/g, '').split('\n');
+    const sections = [{ title: null, cls: 'intro', html: [] }];
+    let cur = sections[0], para = [], i = 0;
+    const out = h => cur.html.push(h);
+    const flush = () => { if (para.length) { out(`<p>${inline(para.join(' '))}</p>`); para = []; } };
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const t = line.trim();
+      if (!t) { flush(); i++; continue; }
+
+      let m;
+      if ((m = t.match(/^```(\w*)/))) {
+        flush();
+        const buf = []; i++;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) buf.push(lines[i++]);
+        i++; out(fenced(m[1], buf.join('\n'))); continue;
+      }
+      if ((m = t.match(/^##\s+(.*?)(?:\s*\{\.?(dark)\})?$/)) && !t.startsWith('###')) {
+        flush();
+        cur = { title: m[1], cls: m[2] || '', html: [] };
+        sections.push(cur); i++; continue;
+      }
+      if ((m = t.match(/^(#{3,4})\s+(.*)$/))) { flush(); out(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+      if (/^(-{3,}|\*{3,})$/.test(t)) { flush(); out('<hr>'); i++; continue; }
+      if ((m = t.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+        flush(); out(`<figure class="wide"><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"></figure>`); i++; continue;
+      }
+      if (t.startsWith('>')) {
+        flush(); const buf = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) buf.push(lines[i++].trim().replace(/^>\s?/, ''));
+        out('<blockquote>' + buf.join('\n').split(/\n\s*\n/).map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('') + '</blockquote>');
+        continue;
+      }
+      if (/^([-*+]|\d+\.)\s+/.test(t)) {
+        flush();
+        const ordered = /^\d+\./.test(t), items = [];
+        while (i < lines.length && lines[i].trim()) {
+          const l = lines[i].trim();
+          if (/^([-*+]|\d+\.)\s+/.test(l)) items.push(l.replace(/^([-*+]|\d+\.)\s+/, ''));
+          else items[items.length - 1] += ' ' + l;
+          i++;
+        }
+        const tag = ordered ? 'ol' : 'ul';
+        out(`<${tag}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>`);
+        continue;
+      }
+      if (t.startsWith('|')) {
+        flush(); const buf = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) buf.push(lines[i++].trim());
+        const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+        const head = cells(buf[0]);
+        const rows = buf.slice(buf[1] && /^\|?\s*:?-/.test(buf[1]) ? 2 : 1).map(cells);
+        const isNum = c => rows.length && rows.every(r => /^[-$€£+]?[\d,.]+%?[kmb]?$/i.test(r[c] || ''));
+        const nc = head.map((_, c) => isNum(c));
+        out('<div class="tablewrap wide"><table><thead><tr>' +
+          head.map((h, c) => `<th${nc[c] ? ' class="n"' : ''}>${inline(h)}</th>`).join('') + '</tr></thead><tbody>' +
+          rows.map(r => '<tr>' + r.map((x, c) => `<td${nc[c] ? ' class="n"' : ''}>${inline(x)}</td>`).join('') + '</tr>').join('') +
+          '</tbody></table></div>');
+        continue;
+      }
+      if (t.startsWith('<')) {
+        flush(); const buf = [];
+        while (i < lines.length && lines[i].trim()) buf.push(lines[i++]);
+        out(buf.join('\n')); continue;
+      }
+      para.push(t); i++;
+    }
+    flush();
+
+    /* hero + head */
+    const title = meta.title || 'Untitled';
+    $('title').innerHTML = inline(title);
+    splitWords($('title'));
+    $('dek').innerHTML = meta.dek ? inline(meta.dek) : '';
+    $('byline').innerHTML = [meta.byline, meta.date].filter(Boolean).map(inline).join(' · ');
+    document.title = title.replace(/[*_]/g, '');
+    if (meta.dek) {
+      document.querySelector('meta[name="description"]').content = meta.dek.replace(/[*_]/g, '');
+    }
+    if (meta.site) $('site').href = meta.site;
+    if (meta.site_name) $('site').textContent = meta.site_name;
+
+    /* chapters */
+    let n = 0;
+    $('content').innerHTML = sections.filter(s => s.title || s.html.length).map(s => {
+      const head = s.title
+        ? `<div class="head"><span class="num" aria-hidden="true">${roman(++n)}</span><h2>${inline(s.title)}</h2></div>`
+        : '';
+      return `<section class="chapter ${s.cls}"><div class="inner">${head}${s.html.join('')}</div></section>`;
+    }).join('');
+
+    /* a drop cap only on a real opening paragraph */
+    const first = document.querySelector('.intro .inner > p:first-child');
+    if (first && first.textContent.length > 180) first.classList.add('drop');
+
+    /* bars animate when they reach the screen */
+    const bars = document.querySelectorAll('.bars');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: .4 });
+      bars.forEach(b => io.observe(b));
+    } else bars.forEach(b => b.classList.add('in'));
+  };
+
+  fetch(SRC, { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(render)
+    .catch(() => {
+      $('title').textContent = 'Writeup';
+      $('content').innerHTML = `<p class="notice">Couldn't load writeup.md. Open this page over http (the dev server or the deployed site), not as a local file.</p>`;
+    });
+
+  /* reading progress */
+  const bar = document.querySelector('.progress');
+  let tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      tick = false;
+    });
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
