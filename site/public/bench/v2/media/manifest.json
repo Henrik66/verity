@@ -1,0 +1,70 @@
+{
+ "v1": {
+  "mp4": "media/v1.mp4",
+  "webm": "media/v1.webm",
+  "poster": "media/v1-poster.png",
+  "seconds": 31.15,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frames": 936,
+  "bytes": {
+   "mp4": 5562584,
+   "webm": 4586804,
+   "poster": 274840
+  },
+  "crf": {
+   "mp4": 22,
+   "webm": 34
+  },
+  "sample": false,
+  "stamp": null,
+  "episodes": [
+   "renewal-migration-01/gpt-6.2-astra/outcome_only"
+  ],
+  "wanted": [
+   "renewal-migration-01/gpt-6.2-astra/outcome_only"
+  ],
+  "title": "One sales book, start to finish",
+  "preview": false,
+  "loop": {
+   "mp4": "media/v1-loop.mp4",
+   "webm": "media/v1-loop.webm",
+   "poster": "media/v1-loop-poster.png",
+   "seconds": 12,
+   "bytes": {
+    "mp4": 1683757,
+    "webm": 1302303
+   }
+  }
+ },
+ "v1-vertical": {
+  "mp4": "media/v1-vertical.mp4",
+  "webm": "media/v1-vertical.webm",
+  "poster": "media/v1-vertical-poster.png",
+  "seconds": 31.15,
+  "fps": 30,
+  "width": 1080,
+  "height": 1350,
+  "frames": 936,
+  "bytes": {
+   "mp4": 5512412,
+   "webm": 5024973,
+   "poster": 175205
+  },
+  "crf": {
+   "mp4": 22,
+   "webm": 34
+  },
+  "sample": false,
+  "stamp": null,
+  "episodes": [
+   "renewal-migration-01/gpt-6.2-astra/outcome_only"
+  ],
+  "wanted": [
+   "renewal-migration-01/gpt-6.2-astra/outcome_only"
+  ],
+  "title": "One sales book, start to finish",
+  "preview": false
+ }
+}

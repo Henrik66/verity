@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verity Bench replay</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="replay.css">
+<style>
+html,body{margin:0;background:#161616;height:100%;overflow:hidden}
+#stage{position:absolute;left:0;top:0}
+#msg{color:#8b8b8b;font:14px system-ui;padding:20px}
+</style>
+</head>
+<body>
+<!--
+  Video frames are captured from this page (bench/render-videos.mjs). It draws one video's replay to fill the window.
+    replay.html?v=v1                 V1, landscape          ?v=v1&orient=portrait   the 1080x1350 cut
+    replay.html?v=v2  /  ?v=v3       split screens
+    replay.html?ep=<episode id>      any episode            &layout=full|compact|portrait
+    &t=12000                         jump to 12 s
+  window.__setTime(ms) draws the frame at ms; window.__duration is the length; window.__ready resolves once drawn.
+-->
+<div id="stage"></div>
+<script src="replay.js"></script>
+<script>
+(() => {
+  const P = new URLSearchParams(location.search);
+  const base = new URL('data/', location.href).href;
+  let resolveReady;
+  window.__ready = new Promise(r => { resolveReady = r; });
+  const stage = document.getElementById('stage');
+  const fail = m => { stage.innerHTML = `<p id="msg">${m}</p>`; resolveReady({ error: m }); };
+
+  fetch(base + 'figures.json', { cache: 'no-cache' }).then(r => r.json()).then(async fig => {
+    const eps = fig['episode-replay'].episodes;
+    const file = id => (eps.find(e => e.id === id) || {}).file;
+    const v = P.get('v') && fig.videos[P.get('v')];
+    const ids = v ? v.use : [P.get('ep') || fig['episode-replay'].default];
+    if (!ids.length || ids.some(id => !file(id))) return fail('Episode not in data/episodes: ' + ids.join(', '));
+    const loaded = await Promise.all(ids.map(id => BenchReplay.load(base + file(id))));
+    const wantedModels = [...new Set(v ? v.wanted.map(id => id.split('/')[1]) : [])];
+    const stamp = v && v.sample ? `SAMPLE DATA: ${loaded.every(e => e.reference) ? 'scripted reference run' + (loaded.length > 1 ? 's' : '') : 'stand-in runs'}, not ${wantedModels.join(', ')}` : null;
+    const opts = { pacing: fig.pacing_ms, stamp, maxMs: v ? v.max_seconds * 1000 : 0 };
+    let st, W, H;
+    if (loaded.length === 2) {
+      st = BenchReplay.split(stage, loaded, { ...opts, title: v.title, groupCrm: true, fixedScale: 1 });
+      W = st.size.w; H = st.size.h;
+    } else {
+      const layout = P.get('orient') === 'portrait' ? 'portrait' : P.get('layout') || 'full';
+      const L = BenchReplay.LAYOUTS[layout];
+      W = L.w; H = L.h;
+      st = BenchReplay.mount(stage, loaded[0], { ...opts, layout, camera: !!v, groupCrm: !!v, fixedScale: 1 });
+    }
+    const box = stage.firstElementChild;
+    const fitWin = () => {
+      const s = Math.min(innerWidth / W, innerHeight / H);
+      box.style.transform = `scale(${s})`;
+      stage.style.left = (innerWidth - W * s) / 2 + 'px';
+      stage.style.top = (innerHeight - H * s) / 2 + 'px';
+    };
+    fitWin();
+    addEventListener('resize', fitWin);
+    window.__duration = st.total;
+    window.__setTime = ms => { st.set(ms); return ms; };
+    window.__info = { ids, wanted: v ? v.wanted : ids, sample: !!stamp, stamp, diverge: st.diverge ? { a: st.diverge.a && st.diverge.a.seq, b: st.diverge.b && st.diverge.b.seq } : null };
+    st.set(+P.get('t') || 0);
+    await document.fonts.ready;
+    resolveReady({ duration: st.total });
+  }).catch(e => fail(String(e)));
+})();
+</script>
+</body>
+</html>

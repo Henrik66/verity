@@ -16,14 +16,15 @@ import { launch, newPage, ORIGIN, SITE } from './browser.mjs';
 
 const args = process.argv.slice(2);
 const PREVIEW = args.includes('--preview');
+const PAGE = args.includes('--page') ? args[args.indexOf('--page') + 1] : 'test';
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
 const FPS = PREVIEW ? 15 : 30, DPR = PREVIEW ? 1 : 2;
-const MEDIA = path.join(SITE, 'public/bench/test/media');
+const MEDIA = path.join(SITE, `public/bench/${PAGE}/media`);
 const FRAMES = path.join(SITE, 'bench/.frames');
 const LIMIT = 6 * 1024 * 1024;
 const ffmpeg = (a) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...a], { stdio: 'inherit' });
 
-const fig = JSON.parse(fs.readFileSync(path.join(SITE, 'public/bench/test/data/figures.json'), 'utf8'));
+const fig = JSON.parse(fs.readFileSync(path.join(SITE, `public/bench/${PAGE}/data/figures.json`), 'utf8'));
 fs.mkdirSync(MEDIA, { recursive: true });
 const manifestPath = path.join(MEDIA, 'manifest.json');
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
@@ -44,7 +45,7 @@ for (const job of jobs) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const page = await newPage(browser, { width: job.w, height: job.h, dpr: DPR });
-  await page.goto(`${ORIGIN}/bench/test/replay.html?${job.query}`);
+  await page.goto(`${ORIGIN}/bench/${PAGE}/replay.html?${job.query}`);
   const ready = await page.evaluate(() => window.__ready);
   if (ready.error) throw new Error(`${job.name}: ${ready.error}`);
   const info = await page.evaluate(() => window.__info);
