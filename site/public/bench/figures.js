@@ -372,19 +372,15 @@
     return bar;
   };
 
-  /* score by model with its 95% interval, colored by provider; profit share as a dot; scripted baselines as lines on the profit scale */
+  /* score by model with its 95% interval, colored by provider; profit share as a dot */
   R['v2-leaderboard'] = (plot, F, ctx) => {
     const d = F['v2-leaderboard'], W = ctx.width, narrow = W < 560;
     const draw = only => {
       const rows = only ? d.rows.filter(r => r.family === only) : d.rows;
-      const lab = narrow ? 118 : 250, padR = narrow ? 44 : 60, top = narrow ? 76 : 64, rh = narrow ? 22 : 24;
+      const lab = narrow ? 118 : 250, padR = narrow ? 44 : 60, top = narrow ? 56 : 40, rh = narrow ? 22 : 24;
       const H = top + rows.length * rh + 30, pw = W - lab - padR, x = v => lab + v * pw;
       let s = '';
       [0, .25, .5, .75, 1].forEach(v => { s += `<line x1="${x(v)}" x2="${x(v)}" y1="${top - 8}" y2="${H - 26}" stroke="${COLORS.line}"/>` + text(x(v), H - 8, Math.round(v * 100) + '%', { anchor: 'middle', cls: 'tk' }); });
-      d.baselines.forEach((b, k) => {
-        s += `<line x1="${x(b.share)}" x2="${x(b.share)}" y1="${top - 8}" y2="${H - 26}" stroke="${COLORS.grey}" stroke-dasharray="3 3"/>`;
-        s += text(x(b.share) + 4, top - 12 - (k % 2) * 12, narrow ? b.label.split(' ')[0] : b.label, { cls: 'tk', size: 10.5 });
-      });
       const ly = 10;
       s += `<line x1="${narrow ? 0 : lab}" x2="${(narrow ? 0 : lab) + 14}" y1="${ly}" y2="${ly}" stroke="${COLORS.text}" stroke-width="1.2"/>` + text((narrow ? 0 : lab) + 19, ly + 4, 'Score, 95% interval', { cls: 'tk' });
       const dx = narrow ? 0 : lab + 150, dy = narrow ? 26 : ly;
@@ -407,10 +403,9 @@
     draw(bar.dataset.f || '');
     return {
       title: 'Score and gross profit by model',
-      foot: `Bar color is the model's provider; pick one above to show only its models. Mean over ${d.books} books, one run each; the interval resamples the ${d.pairs} book pairs. Dashed lines: scripted sellers' gross profit as a share of the oracle. "Other": Amazon, Thinking Machines and Meta.`,
+      foot: "This chart shows the models' mean score over the 36 evaluation tasks.",
       table: { head: ['Model', 'Provider', 'Score', '95% interval', 'Profit', 'VP report', 'Speed', 'Gross profit', '% of oracle', 'Gates passed'],
-        rows: [...d.rows.map(r => [r.model, r.family, P(r.score), `${P(r.ci[0])} to ${P(r.ci[1])}`, P(r.profit_component), P(r.vp), P(r.speed), usd(r.gross_profit), P(r.profit_share), `${r.gates}/${r.cases}`]),
-          ...d.baselines.map(b => [`Scripted: ${b.label}`, '', '', '', '', '', '', '', P(b.share), ''])] }
+        rows: d.rows.map(r => [r.model, r.family, P(r.score), `${P(r.ci[0])} to ${P(r.ci[1])}`, P(r.profit_component), P(r.vp), P(r.speed), usd(r.gross_profit), P(r.profit_share), `${r.gates}/${r.cases}`]) }
     };
   };
 
