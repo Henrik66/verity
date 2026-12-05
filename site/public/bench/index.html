@@ -56,6 +56,8 @@ button{font:inherit;color:inherit}
 .hero{padding:clamp(110px,16vh,170px) 0 clamp(48px,7vh,72px)}
 .date{font-size:15px;color:var(--muted);margin-bottom:18px}
 .date:empty{display:none}
+h1 .brand{color:#ffda47;white-space:nowrap}
+h1 .brand-mark{height:.78em;width:.78em;vertical-align:-.06em;margin-right:.22em}
 h1{font-weight:500;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
 .byline{margin-top:22px;font-size:16px;line-height:1.5;color:var(--muted)}
 .byline:empty{display:none}
@@ -1093,7 +1095,8 @@ td.n,th.n{text-align:right}
     const { html, heads } = blocks(body, { base: SRC });
 
     const title = meta.title || 'Untitled';
-    $('title').innerHTML = inline(title);
+    /* brand: the smiley mark and "VerityBench" in the brand yellow, kept together on one line */
+    $('title').innerHTML = inline(title).replace(/^VerityBench/, `<span class="brand"><img class="brand-mark" src="${MARK}" alt="">VerityBench</span>`);
     $('date').innerHTML = meta.date ? inline(meta.date) : '';
     $('byline').innerHTML = meta.byline ? inline(meta.byline) : '';
     $('sub').innerHTML = meta.subtitle ? inline(meta.subtitle) : DEV ? '<span class="slot">[write subtitle]</span>' : '';

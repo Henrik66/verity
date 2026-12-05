@@ -525,7 +525,7 @@
     wireTips(plot);
     return {
       title: 'Same book, one fact changed',
-      foot: `Mean score across ${d.models} models on each book and its variant. The variant changes one fact, such as capacity or a deadline. One run per model per book.`,
+      foot: `Mean score across ${d.models} models on each book and its variant. The variant changes one fact. One run per model per book.`,
       table: { head: ['Base', 'Variant', 'What changed', 'Base score', 'Variant score', 'Change'],
         rows: d.rows.map(r => [r.base, r.variant, r.change, r.base_score.toFixed(3), r.variant_score.toFixed(3), signed(r.delta)]) }
     };

@@ -3,7 +3,7 @@ title: VerityBench: Evaluating Sales Agents Under Constraints
 subtitle:
 byline: Frontier AI Evals Revenue Track | Pranav Balakrishnan, Arsh Singh, Henrik Gombos.
 date: December 5, 2026
-hero: v1-loop
+hero:
 site: https://frontieraievals.com
 site_name: Frontier AI Evals
 ---
@@ -43,8 +43,6 @@ These responsibilities introduce competing objectives. An agent may be able to c
 Traditional measures of sales-agent performance risk overlooking these tradeoffs. VerityBench focuses on the decisions behind the sale, not simply whether an agent can complete an individual transaction.
 
 By introducing limited capacity, competing customers, deadlines, and explicit business requirements, VerityBench evaluates whether agents can make sound decisions in a constrained business environment.
-
-<Figure id="env-diagram" caption="" />
 
 ## Task Design
 
@@ -94,7 +92,7 @@ One of the most important findings is that **models struggle to optimize revenue
 
 <Figure id="v2-leaderboard" caption="" />
 
-<Figure id="v2-scatter" caption="" />
+Each of the 18 sales books also has a matched variant in which one fact changes. Averaged across all 26 models, that single change moved the mean score by less than 0.05 on 13 of the 18 pairs, and the variant scored higher on 12 pairs and lower on 6. The largest shifts were a drop on procurement-review-01, from 0.673 to 0.505, and a gain on buyer-shortage-01, from 0.500 to 0.615. Each model ran each book once, so these differences rest on one rollout per model.
 
 <Figure id="v2-pairs" caption="" />
 
