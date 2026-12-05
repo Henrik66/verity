@@ -7,196 +7,259 @@
 <meta property="og:title" content="Verity Bench">
 <meta name="description" content="">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#0d0d0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e3a04f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#161616">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Oxygen+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oxygen+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#0d0d0b;
-  --paper:#f2ede2;
-  --ink:#1b1a16;
-  --ink-soft:#5d584c;
-  --rule:rgba(27,26,22,.16);
-  --glow:#e3a04f;
-  --ember:#d2583a;
-  --sea:#2c6b61;
-  --cream:#f6eedd;
-  --display:"Instrument Serif", "Times New Roman", serif;
-  --serif:"Newsreader", Georgia, serif;
-  --sans:"Instrument Sans", system-ui, sans-serif;
+  --bg:#161616;
+  --fg:#f2f2f2;
+  --soft:#c9c9c9;
+  --muted:#8b8b8b;
+  --line:#2c2c2c;
+  --line-2:#3a3a3a;
+  --pill:#353535;
+  --raise:#1d1d1d;
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
   --mono:"Oxygen Mono", monospace;
-  --pad:clamp(22px, 5vw, 80px);
-  --measure:680px;
-  --wide:960px;
+  --measure:720px;
+  --wide:1240px;
+  --pad:clamp(20px, 4vw, 48px);
   --ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 19px/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;transition:color .25s}
-a:hover{color:var(--ember)}
-::selection{background:var(--glow);color:var(--night)}
-:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--glow);color:var(--night);padding:10px 14px;font:500 15px var(--sans);z-index:100}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.68 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:.2em;text-decoration-thickness:1px;transition:text-decoration-color .2s}
+a:hover{text-decoration-color:currentColor}
+::selection{background:#fff;color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:#000;padding:10px 14px;font-size:15px;z-index:100;border-radius:8px}
 .skip:focus{top:12px}
-.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--glow);z-index:60}
+
+/* ---------- page grid: contents | column | air ---------- */
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--measure)) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);padding:0 var(--pad)}
+.col{grid-column:2;min-width:0}
+.hero{grid-row:1}
+.hero-media{grid-row:2}
+.toc{grid-row:3}
+#content{grid-row:3}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:92vh;min-height:92svh;background:var(--night);color:var(--cream);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(56px,9vh,110px)}
-.hero-in{width:100%;max-width:1240px;margin:0 auto;position:relative;padding-top:40px}
-.hero-in::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(246,238,221,.28);transform:scaleX(0);transform-origin:0 50%;animation:rule 1.6s var(--ease) .1s forwards}
-@keyframes rule{to{transform:scaleX(1)}}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.w > span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
-@keyframes rise{to{transform:none}}
-h1{font:400 clamp(60px,11vw,190px)/.9 var(--display);letter-spacing:-.02em;max-width:11ch;text-wrap:balance}
-h1 em{color:var(--glow)}
-.dek{font:300 clamp(19px,1.7vw,24px)/1.5 var(--serif);max-width:36ch;margin-top:32px;color:rgba(246,238,221,.84)}
-.byline{margin-top:28px;padding-left:clamp(4px,.6vw,10px);font:400 16px/1.5 var(--sans);color:rgba(246,238,221,.6)}
-.byline:empty,.dek:empty{display:none}
-[data-enter]{opacity:0;transform:translateY(16px);animation:enter 1.2s var(--ease) forwards}
-[data-enter="2"]{animation-delay:.7s}[data-enter="3"]{animation-delay:.85s}
+.hero{padding:clamp(110px,16vh,170px) 0 clamp(48px,7vh,72px)}
+.date{font-size:15px;color:var(--muted);margin-bottom:18px}
+.date:empty{display:none}
+h1{font-weight:500;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.byline{margin-top:22px;font-size:16px;line-height:1.5;color:var(--muted)}
+.byline:empty{display:none}
+.hero-media{grid-column:1 / -1;max-width:var(--wide);width:100%;justify-self:center;margin-bottom:clamp(48px,8vh,88px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--raise)}
+.hero-media img,.hero-media video{display:block;width:100%;height:auto}
+.hero-media:empty{display:none}
+[data-enter]{opacity:0;transform:translateY(10px);animation:enter .9s var(--ease) forwards}
+[data-enter="2"]{animation-delay:.08s}[data-enter="3"]{animation-delay:.16s}
 @keyframes enter{to{opacity:1;transform:none}}
 
-/* ---------- chapters ---------- */
-.chapter{padding:clamp(80px,11vw,150px) var(--pad)}
-.chapter + .chapter:not(.dark){border-top:1px solid var(--rule)}
-.chapter.dark + .chapter{border-top:0}
-.chapter.dark{background:var(--night);color:var(--cream)}
-.inner{max-width:var(--measure);margin:0 auto}
-.inner > *{max-width:var(--measure)}
-.inner > .wide{max-width:var(--wide);width:min(var(--wide), calc(100vw - 2 * var(--pad)));margin-left:50%;transform:translateX(-50%)}
+/* ---------- contents rail ---------- */
+.toc{grid-column:1;justify-self:start;width:min(230px,100%);padding-top:4px}
+.toc ol{list-style:none;position:sticky;top:40px;display:grid;gap:14px}
+.toc a{display:block;font-size:14px;line-height:1.35;color:var(--muted);text-decoration:none;transition:color .2s}
+.toc a:hover,.toc a.on{color:var(--fg)}
+.toc:empty{display:none}
+.toc ol{transition:opacity .25s}
+.toc.hide ol{opacity:0;pointer-events:none}
 
-.head{position:relative;margin-bottom:40px}
-.num{font:italic 400 clamp(56px,6vw,92px)/.8 var(--display);color:var(--ember);position:absolute;right:calc(100% + 56px);top:.12em;white-space:nowrap}
-.dark .num{color:var(--glow)}
-h2{font:400 clamp(38px,4.8vw,66px)/1.02 var(--display);letter-spacing:-.01em;text-wrap:balance}
-h2 em,h3 em{color:var(--ember)}
-.dark h2 em{color:var(--glow)}
-h3{font:400 clamp(26px,2.4vw,34px)/1.15 var(--display);margin:56px 0 16px}
-h4{font:600 17px/1.4 var(--sans);margin:36px 0 10px}
-
-.inner > p,.inner li{color:inherit}
-.dark .inner > p,.dark li{color:rgba(246,238,221,.86)}
-.inner > * + *{margin-top:1.05em}
-.inner > h3 + *,.inner > h4 + *{margin-top:0}
-.intro .inner > p.drop{font-size:clamp(21px,1.9vw,26px);line-height:1.5;font-weight:300}
-.intro .inner > p.drop::first-letter{font:400 4.1em/.8 var(--display);float:left;margin:.06em .1em 0 0;color:var(--ember)}
+/* ---------- body ---------- */
+#content{padding-bottom:120px}
+#content > * + *{margin-top:1.2em}
+p.note{font-style:italic;color:var(--soft)}
+h2{font-weight:500;font-size:clamp(24px,2.3vw,30px);line-height:1.2;letter-spacing:-.02em;margin-top:96px !important;scroll-margin-top:40px}
+h3{font-weight:500;font-size:21px;line-height:1.3;letter-spacing:-.01em;margin-top:56px !important}
+h4{font-weight:600;font-size:17px;margin-top:40px !important}
+#content h2 + *,#content h3 + *,#content h4 + *{margin-top:.7em}
 strong{font-weight:600}
-ul,ol{padding-left:1.25em}
-li + li{margin-top:.55em}
-li::marker{color:var(--ember)}
-.dark li::marker{color:var(--glow)}
-ol li::marker{font:italic 400 1.1em var(--display)}
-code{font:400 .84em var(--mono);background:rgba(27,26,22,.07);padding:.1em .35em;border-radius:3px}
-.dark code{background:rgba(246,238,221,.1)}
-pre{background:var(--night);color:#e9e2cf;border-radius:6px;padding:24px 26px;overflow-x:auto;font:400 14.5px/1.7 var(--mono)}
-pre code{background:none;padding:0;font-size:inherit}
-.dark pre{background:rgba(246,238,221,.06);border:1px solid rgba(246,238,221,.14)}
-hr{border:0;height:1px;background:var(--rule);margin:56px 0 !important}
-.dark hr{background:rgba(246,238,221,.16)}
-
-/* pull quote from > */
-blockquote{margin:56px 0 !important;padding:0;border:0}
-blockquote p{font:400 clamp(30px,3.4vw,48px)/1.12 var(--display);text-wrap:balance}
-blockquote p + p{margin-top:.5em}
-blockquote em{color:var(--ember)}
-.dark blockquote em{color:var(--glow)}
-
-/* figures */
-figure img{display:block;width:100%;height:auto;border-radius:6px}
+ul,ol{padding-left:1.2em}
+li + li{margin-top:.45em}
+li::marker{color:var(--muted)}
+code{font:400 .84em var(--mono);background:#222;border:1px solid var(--line);padding:.08em .38em;border-radius:5px}
+pre{background:#1c1c1c;border:1px solid var(--line);border-radius:12px;padding:20px 22px;overflow-x:auto;font:400 14px/1.7 var(--mono)}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+hr{border:0;height:1px;background:var(--line);margin:64px 0 !important}
+blockquote{border-left:1px solid var(--line-2);padding-left:24px;margin:48px 0 !important}
+blockquote p{font-size:clamp(21px,2vw,25px);line-height:1.45;letter-spacing:-.01em}
+blockquote p + p{margin-top:.6em}
+.figure-img{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.figure-img img{display:block;width:100%;height:auto}
+.wide{width:min(var(--wide), calc(100vw - 2 * var(--pad)));margin-left:50%;transform:translateX(-50%)}
+.placeholder{color:var(--muted)}
 
 /* tables */
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font:400 16px/1.45 var(--sans);font-variant-numeric:tabular-nums}
-th{font-weight:600;text-align:left;padding:12px 16px 12px 0;border-bottom:1.5px solid currentColor}
-td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
-.dark td{border-color:rgba(246,238,221,.16)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th{font-weight:500;text-align:left;padding:14px 18px;color:var(--muted);border-bottom:1px solid var(--line)}
+td{padding:13px 18px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#1c1c1c}
 td.n,th.n{text-align:right}
 
-/* ```stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--rule)}
-.dark .stats{border-color:rgba(246,238,221,.16)}
-.stat{padding:26px 24px 8px 0}
-.stat + .stat{padding-left:24px;border-left:1px solid var(--rule)}
-.dark .stat + .stat{border-color:rgba(246,238,221,.16)}
-.stat .v{font:400 clamp(44px,5vw,72px)/1 var(--display);font-variant-numeric:tabular-nums}
-.stat .l{font:400 16px/1.4 var(--sans);margin-top:10px;color:var(--ink-soft)}
-.dark .stat .l{color:rgba(246,238,221,.62)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{padding:22px 24px}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat .v{font-weight:500;font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.4}
 
-/* ```bars */
-.bars .t{font:500 17px var(--sans);margin-bottom:18px}
-.bar{display:grid;grid-template-columns:minmax(110px,200px) 1fr auto;gap:18px;align-items:center;padding:10px 0;font:400 16px var(--sans)}
-.bar .track{height:14px;background:rgba(27,26,22,.07);border-radius:2px;overflow:hidden}
-.dark .bar .track{background:rgba(246,238,221,.08)}
-.bar .fill{height:100%;width:var(--w);background:var(--ink);border-radius:2px;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s var(--ease)}
-.dark .bar .fill{background:var(--cream)}
-.bar.hi .fill{background:var(--ember)}
-.dark .bar.hi .fill{background:var(--glow)}
-.bars.in .fill{transform:scaleX(1)}
-.bar .val{font-variant-numeric:tabular-nums;font-weight:500;min-width:60px;text-align:right}
+/* ---------- pill tabs ---------- */
+#content .seg{display:flex;width:fit-content;max-width:100%;margin:64px auto 28px;padding:4px;border:1px solid var(--line-2);border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{all:unset;cursor:pointer;white-space:nowrap;padding:10px 18px;border-radius:999px;font-size:15px;line-height:1.2;color:var(--fg);transition:background .2s}
+.seg button:hover{background:#222}
+.seg button[aria-selected="true"]{background:var(--pill)}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#content .seg + *,#content .seg + .card{margin-top:0}
 
-/* end */
-.end{background:var(--night);color:rgba(246,238,221,.7);padding:48px var(--pad);font:400 16px var(--sans);position:relative;overflow:hidden;isolation:isolate}
-.end .row{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* ---------- chart card ---------- */
+#content .card{border:1px solid var(--line-2);border-radius:16px;padding:22px 24px 24px;margin-top:56px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.card-title{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.card-mark{width:22px;height:22px;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 6px}
+.legend button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.3;transition:opacity .2s}
+.legend button[aria-pressed="false"]{opacity:.32}
+.legend button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.legend svg,.tip svg{flex:none}
+.plot{position:relative;margin-top:8px;touch-action:pan-y}
+.plot svg{display:block;width:100%;overflow:visible}
+.plot .ax{stroke:#d9d9d9;stroke-width:1}
+.plot .tick{fill:#d9d9d9;font:400 12px var(--font);font-variant-numeric:tabular-nums}
+.plot .axt{fill:var(--fg);font:400 14px var(--font)}
+.plot .grid{stroke:#262626;stroke-width:1}
+.plot .vl{fill:var(--fg);font:500 12px var(--font);font-variant-numeric:tabular-nums}
+.plot .bar{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .2s}
+.plot .bars-anim .bar{transform:scaleY(0)}
+.plot.in .bars-anim .bar{transform:scaleY(1);transition:transform .9s var(--ease), opacity .2s}
+.plot .ln{fill:none;stroke-width:1.6;stroke-linejoin:round}
+.plot .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.plot.in .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease)}
+.plot .mk{transition:opacity .2s}
+.plot .fade{opacity:0}
+.plot.in .fade{opacity:1;transition:opacity .6s .4s}
+.plot .dim{opacity:.22}
+.plot .cross{stroke:#555;stroke-width:1;stroke-dasharray:3 3}
+.tip{position:absolute;pointer-events:none;background:#232323;border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .12s;z-index:5;font-variant-numeric:tabular-nums}
+.tip.on{opacity:1}
+.tip b{font-weight:600}
+.tip .r{display:flex;align-items:center;gap:8px}
+.tip .k{color:var(--muted)}
+.caption{font-style:italic;font-size:15.5px;line-height:1.55;color:var(--fg);margin-top:22px}
+
+/* ---------- side-by-side viewer ---------- */
+.compare{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:28px}
+#content .panel h4{margin:0 0 16px;font-weight:400;font-size:19px;letter-spacing:-.01em}
+.viewer{border-radius:6px;overflow:hidden;background:#262626}
+.stage{position:relative;aspect-ratio:4 / 3;background:#fff;overflow:hidden}
+.viewer:fullscreen{display:flex;flex-direction:column}
+.viewer:fullscreen .stage{aspect-ratio:auto;flex:1}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .3s}
+.slide img{width:100%;height:100%;object-fit:contain;display:block}
+.slide.doc{overflow:auto;color:#151515;padding:clamp(20px,3vw,40px);font-size:15px;line-height:1.6}
+#content .slide.doc h1,#content .slide.doc h2,#content .slide.doc h3,#content .slide.doc h4{font-size:20px;margin:0 0 12px !important;letter-spacing:-.01em;font-weight:600;line-height:1.3}
+.slide.doc > * + *{margin-top:.9em}
+.slide.doc table{font-size:13.5px}
+.slide.doc th{color:#555;border-color:#e3e3e3;padding:8px 10px}
+.slide.doc td{border-color:#ececec;padding:8px 10px}
+.slide.doc .tablewrap{border-color:#e3e3e3}
+.slide.doc tbody tr:hover{background:#f6f6f6}
+.slide.doc code{background:#f1f1f1;border-color:#e3e3e3}
+.slide.doc li::marker{color:#888}
+.bar-tools{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 10px}
+.bar-tools .pager{display:flex;align-items:center;gap:14px;font-size:15px;font-variant-numeric:tabular-nums}
+.ib{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;transition:background .15s,opacity .15s}
+.ib:hover{background:#363636}
+.ib:disabled{opacity:.3;cursor:default;background:none}
+.ib:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.bar-tools .fs{justify-self:end}
+
+/* ---------- transcript ---------- */
+.chat{display:grid;gap:18px}
+.msg{max-width:84%}
+.msg .who{font-size:13px;color:var(--muted);margin-bottom:6px}
+.msg .txt{font-size:16px;line-height:1.55;background:#1f1f1f;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.msg.r{justify-self:end}
+.msg.r .who{text-align:right}
+.msg.r .txt{background:#2a2a2a}
+.msg.act .txt{font:400 13.5px/1.7 var(--mono);color:#cfcfcf;background:#121212}
+.chat .aside{justify-self:center;font-size:13.5px;font-style:italic;color:var(--muted);text-align:center;max-width:80%}
+
+/* ---------- footer ---------- */
+.end{border-top:1px solid var(--line);padding:36px var(--pad) 44px;font-size:15px;color:var(--muted)}
+.end .row{max-width:var(--wide);margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .end a{text-decoration:none}
-.end a:hover{color:var(--glow)}
+.end a:hover{color:var(--fg)}
 
-.notice{max-width:var(--measure);margin:0 auto;padding:120px var(--pad);font:400 17px var(--sans);color:var(--ink-soft)}
-
-@media (max-width:1100px){
-  .num{position:static;display:block;margin-bottom:14px;font-size:56px}
+@media (max-width:1180px){
+  .toc{display:none}
 }
-@media (max-width:640px){
-  body{font-size:18px}
-  .stat,.stat + .stat{padding:22px 0 10px;border-left:0}
-  .stat + .stat{border-top:1px solid var(--rule)}
-  .bar{grid-template-columns:1fr auto;gap:6px 14px}
-  .bar .track{grid-column:1 / -1;grid-row:2}
+@media (max-width:760px){
+  body{font-size:17px}
+  .compare{grid-template-columns:1fr}
+  #content .card{padding:18px 16px 20px}
+  .stat + .stat{border-left:0;border-top:1px solid var(--line)}
+  .msg{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   [data-enter]{opacity:1;transform:none}
-  .w > span,.hero-in::before{transform:none}
-  .bar .fill{transform:none}
+  .plot .bars-anim .bar{transform:none}
+  .plot .draw{stroke-dashoffset:0}
+  .plot .fade{opacity:1}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the writeup</a>
-<div class="progress" aria-hidden="true"></div>
 
-<header class="hero">
-  <div class="hero-in">
-    <h1 id="title"></h1>
-    <p class="dek" id="dek" data-enter="2"></p>
+<div class="page">
+  <header class="col hero">
+    <p class="date" id="date" data-enter></p>
+    <h1 id="title" data-enter="2"></h1>
     <p class="byline" id="byline" data-enter="3"></p>
-  </div>
-</header>
-
-<main id="content"></main>
+  </header>
+  <figure class="hero-media" id="heroMedia"></figure>
+  <nav class="toc" id="toc" aria-label="Contents"></nav>
+  <main class="col" id="content"></main>
+</div>
 
 <footer class="end">
   <div class="row">
     <a id="site" href="https://frontieraievals.com">Frontier AI Evals</a>
-    <a href="#content">Back to top ↑</a>
+    <a href="#">Back to top ↑</a>
   </div>
 </footer>
 
 <script>
 /*
-  Renders writeup.md (same folder) into this page.
-  Syntax is documented at the top of writeup.md.
+  Verity Bench writeup page.
+  Renders writeup.md (same folder) into this page. The syntax is documented at the top of writeup.md.
+  Open with ?demo to render demo/demo.md, a reference of every component.
 */
 (() => {
-  /* writeup.md sits beside this page, whether it is opened as /bench, /bench/, /bench/index.html or bench.verity.garden/ */
-  const SRC = new URL('writeup.md', location.href.replace(/[?#].*$/, '').replace(/\/(index\.html)?$/, '') + '/').href;
   const $ = id => document.getElementById(id);
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const roman = n => ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n - 1] || String(n);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+  /* writeup.md sits beside this page, whether opened as /bench, /bench/, /bench/index.html or bench.verity.garden/ */
+  const pageDir = location.href.replace(/[?#].*$/, '').replace(/\/(index\.html)?$/, '') + '/';
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  const SRC = new URL(DEMO ? 'demo/demo.md' : 'writeup.md', pageDir).href;
+  const MARK = new URL('favicon.svg', pageDir).href;
+
+  /* ================= inline markdown ================= */
   const inline = s => {
     const codes = [];
     s = esc(s).replace(/`([^`]+)`/g, (_, c) => (codes.push(c), `\u0000${codes.length - 1}\u0000`));
@@ -207,7 +270,7 @@ td.n,th.n{text-align:right}
       })
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
-      .replace(/(^|\W)_([^_]+)_(?=\W|$)/g, '$1<em>$2</em>');
+      .replace(/(^|[\s(])_([^_]+)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
     return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
   };
 
@@ -222,88 +285,79 @@ td.n,th.n{text-align:right}
     return [meta, text.slice(m[0].length)];
   };
 
-  const num = v => parseFloat(String(v).replace(/[^0-9.\-]/g, '')) || 0;
+  const cells = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const isSep = r => /^\|?\s*:?-{2,}/.test(r.trim());
+  const num = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? null : n; };
 
-  const fenced = (lang, body) => {
-    const rows = body.split('\n').filter(l => l.trim());
-    if (lang === 'stats') {
-      return '<div class="stats wide">' + rows.map(r => {
-        const [l, v] = r.split('|').map(x => x.trim());
-        return `<div class="stat"><div class="v">${inline(v || '')}</div><div class="l">${inline(l || '')}</div></div>`;
-      }).join('') + '</div>';
-    }
-    if (lang === 'bars') {
-      let title = '';
-      const data = [];
-      rows.forEach(r => {
-        if (/^title:/i.test(r)) { title = r.replace(/^title:/i, '').trim(); return; }
-        const [l, v] = r.split('|').map(x => x.trim());
-        const hi = l.startsWith('*') && l.endsWith('*');
-        data.push({ l: hi ? l.slice(1, -1) : l, v, hi });
-      });
-      const max = Math.max(...data.map(d => num(d.v)), 1);
-      return '<div class="bars wide">' + (title ? `<div class="t">${inline(title)}</div>` : '') + data.map(d =>
-        `<div class="bar${d.hi ? ' hi' : ''}"><span>${inline(d.l)}</span><div class="track"><div class="fill" style="--w:${(num(d.v) / max * 100).toFixed(2)}%"></div></div><span class="val">${esc(d.v)}</span></div>`
-      ).join('') + '</div>';
-    }
-    return `<pre class="wide"><code>${esc(body)}</code></pre>`;
-  };
-
-  /* wrap each word of the title so it can rise out of a mask */
-  const splitWords = el => {
-    let k = 0;
-    const walk = node => [...node.childNodes].forEach(c => {
-      if (c.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const w = document.createElement('span'); w.className = 'w';
-          const inner = document.createElement('span'); inner.textContent = part;
-          inner.style.animationDelay = (0.15 + k++ * 0.09).toFixed(2) + 's';
-          w.appendChild(inner); frag.appendChild(w);
-        });
-        c.replaceWith(frag);
-      } else walk(c);
+  /* split a fenced body into tabs; keys before the first tab apply to every tab */
+  const KEYS = /^(tab|title|caption|type|x|y|unit|prefix|xunit|xprefix|min|max|xmin|xmax|dashed|lines|values|highlight):\s*(.*)$/i;
+  const splitTabs = body => {
+    const global = {}, tabs = [];
+    let cur = null;
+    body.split('\n').forEach(raw => {
+      const l = raw.trim();
+      if (!l) return;
+      const m = l.match(KEYS);
+      if (m && !l.startsWith('|')) {
+        const k = m[1].toLowerCase(), v = m[2].trim();
+        if (k === 'tab') { cur = { name: v, keys: {}, lines: [] }; tabs.push(cur); return; }
+        (cur ? cur.keys : global)[k] = v;
+        return;
+      }
+      if (!cur) { cur = { name: '', keys: {}, lines: [] }; tabs.push(cur); }
+      cur.lines.push(l);
     });
-    walk(el);
-    el.setAttribute('aria-label', el.textContent);
+    tabs.forEach(t => { t.keys = Object.assign({}, global, t.keys); });
+    return { global, tabs };
   };
 
-  const render = md => {
-    const [meta, body] = parseFront(md.replace(/\r\n/g, '\n'));
-    const lines = body.replace(/<!--[\s\S]*?-->/g, '').split('\n');
-    const sections = [{ title: null, cls: 'intro', html: [] }];
-    let cur = sections[0], para = [], i = 0;
-    const out = h => cur.html.push(h);
-    const flush = () => { if (para.length) { out(`<p>${inline(para.join(' '))}</p>`); para = []; } };
-
+  /* ================= block markdown ================= */
+  let figN = 0;
+  const pending = [];
+  const blocks = (md, opts = {}) => {
+    const lines = md.replace(/<!--[\s\S]*?-->/g, '').split('\n');
+    const out = [], heads = [];
+    let para = [], i = 0;
+    const flush = () => {
+      if (!para.length) return;
+      const t = para.join(' ');
+      const whole = /^\*[^*][\s\S]*[^*]\*$/.test(t) || /^_[^_][\s\S]*_$/.test(t);
+      out.push(whole ? `<p class="note">${inline(t.slice(1, -1))}</p>` : `<p>${inline(t)}</p>`);
+      para = [];
+    };
     while (i < lines.length) {
-      const line = lines[i];
-      const t = line.trim();
+      const t = lines[i].trim();
       if (!t) { flush(); i++; continue; }
-
       let m;
       if ((m = t.match(/^```(\w*)/))) {
         flush();
         const buf = []; i++;
         while (i < lines.length && !lines[i].trim().startsWith('```')) buf.push(lines[i++]);
-        i++; out(fenced(m[1], buf.join('\n'))); continue;
+        i++;
+        out.push(fenced(m[1].toLowerCase(), buf.join('\n')));
+        continue;
       }
-      if ((m = t.match(/^##\s+(.*?)(?:\s*\{\.?(dark)\})?$/)) && !t.startsWith('###')) {
+      if ((m = t.match(/^(#{1,4})\s+(.*)$/))) {
         flush();
-        cur = { title: m[1], cls: m[2] || '', html: [] };
-        sections.push(cur); i++; continue;
+        const lvl = Math.max(2, m[1].length), txt = inline(m[2]);
+        if (lvl === 2 && !opts.nested) {
+          const id = slug(m[2]) || 'section-' + (heads.length + 1);
+          heads.push({ id, txt });
+          out.push(`<h2 id="${id}">${txt}</h2>`);
+        } else out.push(`<h${lvl}>${txt}</h${lvl}>`);
+        i++; continue;
       }
-      if ((m = t.match(/^(#{3,4})\s+(.*)$/))) { flush(); out(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
-      if (/^(-{3,}|\*{3,})$/.test(t)) { flush(); out('<hr>'); i++; continue; }
+      if (/^(-{3,}|\*{3,})$/.test(t)) { flush(); out.push('<hr>'); i++; continue; }
       if ((m = t.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
-        flush(); out(`<figure class="wide"><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"></figure>`); i++; continue;
+        flush();
+        const src = opts.base ? new URL(m[2], opts.base).href : m[2];
+        out.push(`<figure class="figure-img${opts.nested ? '' : ' wide'}"><img src="${esc(src)}" alt="${esc(m[1])}" loading="lazy"></figure>`);
+        i++; continue;
       }
       if (t.startsWith('>')) {
         flush(); const buf = [];
         while (i < lines.length && lines[i].trim().startsWith('>')) buf.push(lines[i++].trim().replace(/^>\s?/, ''));
-        out('<blockquote>' + buf.join('\n').split(/\n\s*\n/).map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('') + '</blockquote>');
+        out.push('<blockquote>' + buf.join('\n').split(/\n\s*\n/).map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('') + '</blockquote>');
         continue;
       }
       if (/^([-*+]|\d+\.)\s+/.test(t)) {
@@ -316,87 +370,550 @@ td.n,th.n{text-align:right}
           i++;
         }
         const tag = ordered ? 'ol' : 'ul';
-        out(`<${tag}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>`);
+        out.push(`<${tag}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>`);
         continue;
       }
       if (t.startsWith('|')) {
         flush(); const buf = [];
-        while (i < lines.length && lines[i].trim().startsWith('|')) buf.push(lines[i++].trim());
-        const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-        const head = cells(buf[0]);
-        const rows = buf.slice(buf[1] && /^\|?\s*:?-/.test(buf[1]) ? 2 : 1).map(cells);
-        const isNum = c => rows.length && rows.every(r => /^[-$€£+]?[\d,.]+%?[kmb]?$/i.test(r[c] || ''));
-        const nc = head.map((_, c) => isNum(c));
-        out('<div class="tablewrap wide"><table><thead><tr>' +
-          head.map((h, c) => `<th${nc[c] ? ' class="n"' : ''}>${inline(h)}</th>`).join('') + '</tr></thead><tbody>' +
-          rows.map(r => '<tr>' + r.map((x, c) => `<td${nc[c] ? ' class="n"' : ''}>${inline(x)}</td>`).join('') + '</tr>').join('') +
-          '</tbody></table></div>');
+        while (i < lines.length && lines[i].trim().startsWith('|')) buf.push(lines[i++]);
+        out.push(table(buf));
         continue;
       }
       if (t.startsWith('<')) {
         flush(); const buf = [];
         while (i < lines.length && lines[i].trim()) buf.push(lines[i++]);
-        out(buf.join('\n')); continue;
+        out.push(buf.join('\n')); continue;
       }
       para.push(t); i++;
     }
     flush();
+    return { html: out.join('\n'), heads };
+  };
 
-    /* hero + head */
+  const table = buf => {
+    const head = cells(buf[0]);
+    const rows = buf.slice(buf[1] && isSep(buf[1]) ? 2 : 1).map(cells);
+    const numeric = c => rows.length && rows.every(r => /^[-+]?[$€£]?[\d,.]+\s?(%|[kmb]|pts?|x)?$/i.test(r[c] || ''));
+    const nc = head.map((_, c) => c > 0 && numeric(c));
+    return '<div class="tablewrap"><table><thead><tr>' +
+      head.map((h, c) => `<th${nc[c] ? ' class="n"' : ''}>${inline(h)}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.map(r => '<tr>' + head.map((_, c) => `<td${nc[c] ? ' class="n"' : ''}>${inline(r[c] || '')}</td>`).join('') + '</tr>').join('') +
+      '</tbody></table></div>';
+  };
+
+  /* chart, compare and transcript blocks become placeholders that are mounted after insertion */
+  const fenced = (lang, body) => {
+    if (lang === 'stats') {
+      const rows = body.split('\n').filter(l => l.trim());
+      return '<div class="stats">' + rows.map(r => {
+        const [l, v] = r.split('|').map(x => x.trim());
+        return `<div class="stat"><div class="v">${inline(v || '')}</div><div class="l">${inline(l || '')}</div></div>`;
+      }).join('') + '</div>';
+    }
+    if (lang === 'chart' || lang === 'compare' || lang === 'transcript') {
+      const id = 'fig' + (++figN);
+      pending.push({ id, lang, body });
+      return `<div class="mount" id="${id}"></div>`;
+    }
+    return `<pre><code>${esc(body)}</code></pre>`;
+  };
+
+  /* ================= shared: pill tabs ================= */
+  const makeSeg = (names, onPick, label) => {
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    seg.setAttribute('role', 'tablist');
+    seg.setAttribute('aria-label', label || 'Views');
+    const btns = names.map((n, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === 0);
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.innerHTML = inline(n || `View ${i + 1}`);
+      b.addEventListener('click', () => pick(i));
+      b.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const j = (i + d + names.length) % names.length;
+        pick(j); btns[j].focus();
+      });
+      seg.appendChild(b);
+      return b;
+    });
+    const pick = i => {
+      btns.forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+      onPick(i);
+    };
+    return seg;
+  };
+
+  /* ================= charts ================= */
+  const PALETTE = ['#79a8ff', '#f3c552', '#9a9a9a', '#e8875b', '#3f6fd8', '#c7c7c7', '#6fcf97', '#c49a3a'];
+  const SHAPES = ['star', 'sun', 'square', 'triangle', 'plus', 'diamond', 'circle', 'star'];
+  const shape = (kind, x, y, r, color) => {
+    const f = `fill="${color}"`;
+    switch (kind) {
+      case 'star': {
+        let d = '';
+        for (let k = 0; k < 10; k++) {
+          const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r * 1.1;
+          d += (k ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(2) + ' ' + (y + Math.sin(a) * rr).toFixed(2);
+        }
+        return `<path d="${d}Z" ${f}/>`;
+      }
+      case 'sun': {
+        let rays = '';
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4;
+          rays += `<line x1="${(x + Math.cos(a) * r * .78).toFixed(2)}" y1="${(y + Math.sin(a) * r * .78).toFixed(2)}" x2="${(x + Math.cos(a) * r * 1.15).toFixed(2)}" y2="${(y + Math.sin(a) * r * 1.15).toFixed(2)}" stroke="${color}" stroke-width="1.3" stroke-linecap="round"/>`;
+        }
+        return `<g>${rays}<circle cx="${x}" cy="${y}" r="${r * .5}" ${f}/></g>`;
+      }
+      case 'square': return `<rect x="${x - r * .8}" y="${y - r * .8}" width="${r * 1.6}" height="${r * 1.6}" ${f}/>`;
+      case 'triangle': return `<path d="M${x} ${y - r}L${x + r} ${y + r * .8}L${x - r} ${y + r * .8}Z" ${f}/>`;
+      case 'plus': return `<path d="M${x - r * .3} ${y - r}h${r * .6}v${r * .7}h${r * .7}v${r * .6}h${-r * .7}v${r * .7}h${-r * .6}v${-r * .7}h${-r * .7}v${-r * .6}h${r * .7}Z" ${f}/>`;
+      case 'diamond': return `<path d="M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z" ${f}/>`;
+      default: return `<circle cx="${x}" cy="${y}" r="${r * .75}" ${f}/>`;
+    }
+  };
+  const legendIcon = (s, solo) => `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${solo
+    ? `<rect x="2" y="2" width="12" height="12" rx="2" fill="${s.color}"/>`
+    : shape(s.shape, 8, 8, 6, s.color)}</svg>`;
+
+  const niceStep = span => {
+    const raw = span / 5, p = Math.pow(10, Math.floor(Math.log10(raw || 1))), n = raw / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  };
+  const range = (lo, hi, forceLo, forceHi) => {
+    if (hi === lo) { hi += 1; if (lo !== 0) lo -= 1; }
+    let step = niceStep(hi - lo);
+    const a = forceLo != null ? forceLo : Math.floor(lo / step) * step;
+    const b = forceHi != null ? forceHi : Math.ceil(hi / step) * step;
+    step = niceStep(b - a);
+    const ticks = [];
+    for (let v = Math.ceil(a / step) * step; v <= b + step * 1e-6; v += step) ticks.push(+v.toFixed(10));
+    return { a, b, ticks };
+  };
+  const fmt = (v, pre, suf) => {
+    const s = Math.abs(v) >= 1000 ? (+v.toFixed(2)).toLocaleString('en-US') : String(+v.toFixed(2));
+    return (pre || '') + s + (suf || '');
+  };
+
+  /* one tab of a chart block -> a model */
+  const chartModel = t => {
+    const k = t.keys;
+    const type = (k.type || 'bar').toLowerCase();
+    const rows = t.lines.filter(l => l.startsWith('|') && !isSep(l)).map(cells);
+    const head = rows.shift() || [];
+    const dashed = (k.dashed || '').split(',').map(s => s.trim()).filter(Boolean);
+    let series = [], cats = [];
+    if (type === 'scatter') {
+      const by = new Map();
+      rows.forEach(r => {
+        const x = num(r[1]), y = num(r[2]);
+        if (x == null || y == null) return;
+        if (!by.has(r[0])) by.set(r[0], []);
+        by.get(r[0]).push({ x, y, raw: r[2], note: r[3] || '' });
+      });
+      series = [...by].map(([name, pts]) => ({ name, pts: pts.sort((p, q) => p.x - q.x) }));
+    } else {
+      cats = rows.map(r => r[0]);
+      series = head.slice(1).map((name, c) => ({
+        name, pts: rows.map((r, i) => ({ x: i, y: num(r[c + 1]), raw: r[c + 1] })).filter(p => p.y != null)
+      }));
+    }
+    const hi = (k.highlight || '').trim();
+    const greys = ['#5c5c5c', '#8d8d8d', '#3e3e3e', '#b3b3b3'];
+    series.forEach((s, i) => {
+      s.color = PALETTE[i % PALETTE.length];
+      s.shape = SHAPES[i % SHAPES.length];
+      s.dashed = dashed.includes(s.name);
+      s.on = true;
+      if (type === 'bar') {
+        const lead = hi ? s.name === hi : i === series.length - 1;
+        s.color = lead ? '#f2f2f2' : greys[i % greys.length];
+      }
+    });
+    return {
+      type, series, cats, title: k.title || t.name, caption: k.caption || '',
+      xlab: k.x || (type === 'scatter' ? head[1] : '') || '', ylab: k.y || (type === 'scatter' ? head[2] : '') || '',
+      unit: k.unit || '', pre: k.prefix || '', xunit: k.xunit || '', xpre: k.xprefix || '',
+      min: k.min ? num(k.min) : null, max: k.max ? num(k.max) : null,
+      xmin: k.xmin ? num(k.xmin) : null, xmax: k.xmax ? num(k.xmax) : null,
+      lines: (k.lines || 'yes').toLowerCase() !== 'no', values: (k.values || 'yes').toLowerCase() !== 'no'
+    };
+  };
+
+  const drawChart = (plot, tip, M, animate) => {
+    const W = Math.max(280, plot.clientWidth);
+    const narrow = W < 520;
+    const H = Math.round(Math.min(470, Math.max(260, W * .62)));
+    const pad = { l: M.ylab ? 72 : 50, r: 14, t: 18, b: (M.xlab ? 64 : 38) + (M.type === 'bar' ? 14 : 0) };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const vis = M.series.filter(s => s.on);
+    const ys = vis.flatMap(s => s.pts.map(p => p.y));
+    const src = ys.length ? ys : [0, 1];
+    let lo = Math.min(...src), hi = Math.max(...src);
+    if (M.type === 'bar') lo = Math.min(0, lo);
+    else { const sp = (hi - lo) || Math.abs(hi) || 1; lo -= sp * .08; hi += sp * .06; }
+    const Y = range(lo, hi, M.min, M.max);
+    const yv = v => pad.t + ph - (v - Y.a) / (Y.b - Y.a) * ph;
+    const broken = M.type !== 'bar' && Y.a > 0;
+
+    let xv, X = null, svg = '';
+    if (M.type === 'scatter') {
+      const xs = M.series.flatMap(s => s.pts.map(p => p.x));
+      X = range(Math.min(...xs), Math.max(...xs), M.xmin != null ? M.xmin : (Math.min(...xs) >= 0 ? 0 : null), M.xmax);
+      xv = v => pad.l + (v - X.a) / (X.b - X.a) * pw;
+    } else {
+      const n = Math.max(1, M.cats.length);
+      xv = i => pad.l + (i + .5) * pw / n;
+    }
+
+    /* axes */
+    Y.ticks.forEach(v => {
+      const y = yv(v);
+      svg += `<line class="grid" x1="${pad.l}" x2="${pad.l + pw}" y1="${y}" y2="${y}"/>`;
+      svg += `<line class="ax" x1="${pad.l - 5}" x2="${pad.l}" y1="${y}" y2="${y}"/>`;
+      svg += `<text class="tick" x="${pad.l - 10}" y="${y + 4}" text-anchor="end">${esc(fmt(v, M.pre, M.unit))}</text>`;
+    });
+    svg += `<line class="ax" x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${pad.t + ph}"/>`;
+    svg += `<line class="ax" x1="${pad.l}" x2="${pad.l + pw}" y1="${pad.t + ph}" y2="${pad.t + ph}"/>`;
+    if (broken) svg += `<path class="ax" fill="none" d="M${pad.l - 4} ${pad.t + ph - 7}l8 -4M${pad.l - 4} ${pad.t + ph - 2}l8 -4"/>`;
+    if (X) {
+      X.ticks.forEach(v => {
+        const x = xv(v);
+        svg += `<line class="ax" x1="${x}" x2="${x}" y1="${pad.t + ph}" y2="${pad.t + ph + 5}"/>`;
+        svg += `<text class="tick" x="${x}" y="${pad.t + ph + 22}" text-anchor="middle">${esc(fmt(v, M.xpre, M.xunit))}</text>`;
+      });
+    } else {
+      const step = narrow && M.cats.length > 6 ? Math.ceil(M.cats.length / 6) : 1;
+      M.cats.forEach((c, i) => {
+        if (i % step) return;
+        const x = xv(i);
+        const fit = Math.max(4, Math.floor((pw / Math.max(1, M.cats.length)) / 6.6));
+        const lines = M.type === 'bar' && c.length > fit ? c.split(' ').reduce((a, w) => {
+          const last = a[a.length - 1];
+          if (last && (last + ' ' + w).length <= fit) a[a.length - 1] = last + ' ' + w; else a.push(w);
+          return a;
+        }, []).slice(0, 2) : [c];
+        svg += `<text class="tick" x="${x}" y="${pad.t + ph + 22}" text-anchor="middle">${lines.map((l, j) => `<tspan x="${x}" dy="${j ? 14 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+      });
+    }
+    if (M.xlab) svg += `<text class="axt" x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle">${esc(M.xlab)}</text>`;
+    if (M.ylab) svg += `<text class="axt" transform="translate(16 ${pad.t + ph / 2}) rotate(-90)" text-anchor="middle">${esc(M.ylab)}</text>`;
+
+    /* marks */
+    const hits = [];
+    if (M.type === 'bar') {
+      const n = Math.max(1, M.cats.length), gw = pw / n;
+      const bw = Math.min(46, (gw * .72) / Math.max(1, vis.length));
+      svg += `<g class="${animate ? 'bars-anim' : ''}">`;
+      M.cats.forEach((c, i) => {
+        vis.forEach((s, j) => {
+          const p = s.pts.find(q => q.x === i);
+          if (!p) return;
+          const x = xv(i) - (vis.length * bw) / 2 + j * bw + 1;
+          const y0 = yv(Math.max(0, Y.a)), y1 = yv(p.y);
+          const top = Math.min(y0, y1), h = Math.max(1, Math.abs(y0 - y1));
+          const id = hits.length;
+          hits.push({ s, p, cx: x + (bw - 2) / 2, cy: top, label: c });
+          svg += `<rect class="bar" data-h="${id}" x="${x}" y="${top}" width="${bw - 2}" height="${h}" rx="2" fill="${s.color}" style="transition-delay:${animate ? (i * 60 + j * 30) : 0}ms"/>`;
+          if (M.values && bw >= 22) svg += `<text class="vl${animate ? ' fade' : ''}" x="${x + (bw - 2) / 2}" y="${top - 7}" text-anchor="middle">${esc(p.raw)}</text>`;
+        });
+      });
+      svg += '</g>';
+    } else {
+      vis.forEach(s => {
+        const pts = s.pts.map(p => [xv(p.x), yv(p.y)]);
+        if (M.lines && pts.length > 1) {
+          const d = pts.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
+          const dash = s.dashed ? ' stroke-dasharray="5 4"' : '';
+          const cls = animate ? (s.dashed ? ' fade' : ' draw') : '';
+          svg += `<path class="ln${cls}" d="${d}" stroke="${s.color}"${dash}${s.dashed ? '' : ' pathLength="1"'}/>`;
+        }
+      });
+      vis.forEach(s => s.pts.forEach(p => {
+        const id = hits.length;
+        hits.push({ s, p, cx: xv(p.x), cy: yv(p.y), label: X ? null : M.cats[p.x] });
+        svg += `<g class="mk${animate ? ' fade' : ''}" data-h="${id}">${shape(s.shape, xv(p.x), yv(p.y), 5.5, s.color)}</g>`;
+      }));
+      svg += `<line class="cross" x1="0" x2="0" y1="${pad.t}" y2="${pad.t + ph}" style="display:none"/>`;
+    }
+
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(M.title)}">${svg}</svg>`;
+    plot.appendChild(tip);
+    tip.classList.remove('on');
+    const svgEl = plot.querySelector('svg');
+
+    /* hover */
+    const show = (html, x, y) => { tip.innerHTML = html; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.classList.add('on'); };
+    const hide = () => {
+      tip.classList.remove('on');
+      svgEl.querySelectorAll('.dim').forEach(e => e.classList.remove('dim'));
+      const c = svgEl.querySelector('.cross'); if (c) c.style.display = 'none';
+    };
+    const row = (s, v) => `<div class="r">${legendIcon(s, M.type === 'bar')}<span>${esc(s.name)}</span><b style="margin-left:auto;padding-left:14px">${esc(v)}</b></div>`;
+
+    svgEl.addEventListener('pointermove', e => {
+      const r = svgEl.getBoundingClientRect(), k = r.width / W;
+      const mx = (e.clientX - r.left) / k, my = (e.clientY - r.top) / k;
+      if (M.type === 'bar') {
+        const el = e.target.closest('[data-h]');
+        if (!el) return hide();
+        const h = hits[+el.dataset.h];
+        svgEl.querySelectorAll('.bar').forEach(b => b.classList.toggle('dim', b !== el));
+        show(`<div class="k">${esc(h.label)}</div>${row(h.s, h.p.raw)}`, h.cx * k, h.cy * k);
+        return;
+      }
+      if (X) {
+        let best = null, bd = 28 * 28;
+        hits.forEach((h, i) => { const d = (h.cx - mx) ** 2 + (h.cy - my) ** 2; if (d < bd) { bd = d; best = i; } });
+        if (best == null) return hide();
+        const h = hits[best];
+        svgEl.querySelectorAll('.mk').forEach(m => m.classList.toggle('dim', +m.dataset.h !== best));
+        show(`<div class="k">${esc(fmt(h.p.x, M.xpre, M.xunit))}${M.xlab ? ' ' + esc(M.xlab.toLowerCase()) : ''}${h.p.note ? ' · ' + esc(h.p.note) : ''}</div>${row(h.s, fmt(h.p.y, M.pre, M.unit))}`, h.cx * k, h.cy * k);
+      } else {
+        const n = Math.max(1, M.cats.length);
+        if (mx < pad.l - 10 || mx > pad.l + pw + 10) return hide();
+        const i = Math.max(0, Math.min(n - 1, Math.floor((mx - pad.l) / (pw / n))));
+        const at = hits.filter(h => h.p.x === i);
+        if (!at.length) return hide();
+        const c = svgEl.querySelector('.cross');
+        c.setAttribute('x1', xv(i)); c.setAttribute('x2', xv(i)); c.style.display = '';
+        svgEl.querySelectorAll('.mk').forEach(m => m.classList.toggle('dim', hits[+m.dataset.h].p.x !== i));
+        const topY = Math.min(...at.map(h => h.cy));
+        show(`<div class="k">${esc(M.cats[i])}</div>` + at.slice().sort((a, b) => b.p.y - a.p.y).map(h => row(h.s, fmt(h.p.y, M.pre, M.unit))).join(''), xv(i) * k, topY * k);
+      }
+    });
+    svgEl.addEventListener('pointerleave', hide);
+  };
+
+  const mountChart = (el, body) => {
+    const { tabs } = splitTabs(body);
+    const models = tabs.map(chartModel);
+    if (!models.length) return;
+    const frag = document.createDocumentFragment();
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<div class="card-head"><div class="card-title"></div><img class="card-mark" src="${MARK}" alt=""></div><div class="legend" role="group" aria-label="Series"></div><div class="plot"></div><p class="caption"></p>`;
+    const plot = card.querySelector('.plot'), tip = document.createElement('div');
+    tip.className = 'tip';
+    let cur = 0, seen = false;
+    const render = animate => {
+      const M = models[cur];
+      card.querySelector('.card-title').innerHTML = inline(M.title || '');
+      const cap = card.querySelector('.caption');
+      cap.innerHTML = inline(M.caption); cap.hidden = !M.caption;
+      const lg = card.querySelector('.legend');
+      lg.innerHTML = '';
+      if (M.series.length > 1 || M.type !== 'bar') M.series.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', s.on);
+        b.innerHTML = legendIcon(s, M.type === 'bar') + `<span>${inline(s.name)}</span>`;
+        b.addEventListener('click', () => {
+          if (s.on && M.series.filter(q => q.on).length === 1) return;
+          s.on = !s.on; b.setAttribute('aria-pressed', s.on);
+          plot.classList.add('in'); drawChart(plot, tip, M, false);
+        });
+        lg.appendChild(b);
+      });
+      lg.hidden = !lg.children.length;
+      const anim = animate && !reduce;
+      plot.classList.toggle('in', !anim);
+      drawChart(plot, tip, M, anim);
+      if (anim && seen) requestAnimationFrame(() => requestAnimationFrame(() => plot.classList.add('in')));
+    };
+    if (models.length > 1) frag.appendChild(makeSeg(tabs.map((t, i) => t.name || models[i].title), i => { cur = i; render(true); }, 'Charts'));
+    frag.appendChild(card);
+    el.replaceWith(frag);
+    render(true);
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { seen = true; plot.classList.add('in'); io.disconnect(); }
+      }), { threshold: .3 });
+      io.observe(plot);
+    } else { seen = true; plot.classList.add('in'); }
+    let w = plot.clientWidth;
+    new ResizeObserver(() => {
+      if (Math.abs(plot.clientWidth - w) < 2) return;
+      w = plot.clientWidth;
+      plot.classList.add('in');
+      drawChart(plot, tip, models[cur], false);
+    }).observe(plot);
+  };
+
+  /* ================= side-by-side viewers ================= */
+  const ICON = {
+    prev: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>',
+    next: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+    full: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg>'
+  };
+  const isImg = f => /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(f);
+  const viewer = (label, files, base) => {
+    const p = document.createElement('div');
+    p.className = 'panel';
+    p.innerHTML = `<h4>${inline(label)}</h4><div class="viewer" tabindex="-1"><div class="stage"></div><div class="bar-tools"><span></span><div class="pager"><button class="ib" type="button" aria-label="Previous page">${ICON.prev}</button><span class="count"></span><button class="ib" type="button" aria-label="Next page">${ICON.next}</button></div><button class="ib fs" type="button" aria-label="Full screen">${ICON.full}</button></div></div>`;
+    const stage = p.querySelector('.stage'), [prev, next] = p.querySelectorAll('.pager .ib');
+    const slides = files.map((f, i) => {
+      const s = document.createElement('div');
+      s.className = 'slide' + (i === 0 ? ' on' : '');
+      const url = new URL(f, base).href;
+      if (isImg(f)) s.innerHTML = `<img src="${esc(url)}" alt="${esc(label)}, page ${i + 1}" loading="lazy">`;
+      else {
+        s.classList.add('doc');
+        fetch(url, { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject())
+          .then(t => { s.innerHTML = blocks(t, { nested: true, base: url }).html; })
+          .catch(() => { s.textContent = `Could not load ${f}`; });
+      }
+      stage.appendChild(s);
+      return s;
+    });
+    let i = 0;
+    const go = j => {
+      i = Math.max(0, Math.min(slides.length - 1, j));
+      slides.forEach((s, k) => s.classList.toggle('on', k === i));
+      p.querySelector('.count').textContent = `${i + 1} / ${slides.length}`;
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    };
+    prev.addEventListener('click', () => go(i - 1));
+    next.addEventListener('click', () => go(i + 1));
+    const v = p.querySelector('.viewer');
+    p.querySelector('.fs').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen();
+    });
+    v.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') go(i + 1);
+      if (e.key === 'ArrowLeft') go(i - 1);
+    });
+    go(0);
+    return p;
+  };
+
+  const mountCompare = (el, body, base) => {
+    const { tabs } = splitTabs(body);
+    if (!tabs.length) return;
+    const frag = document.createDocumentFragment();
+    const holder = document.createElement('div');
+    const cap = document.createElement('p');
+    cap.className = 'note';
+    const show = t => {
+      const panels = t.lines.map(l => {
+        const k = l.indexOf(':');
+        return k > 0 ? [l.slice(0, k).trim(), l.slice(k + 1).split(',').map(s => s.trim()).filter(Boolean)] : null;
+      }).filter(Boolean);
+      holder.className = 'compare wide';
+      holder.style.setProperty('--n', Math.min(3, panels.length || 1));
+      holder.innerHTML = '';
+      panels.forEach(([label, files]) => holder.appendChild(viewer(label, files, base)));
+      cap.innerHTML = inline(t.keys.caption || '');
+      cap.hidden = !t.keys.caption;
+    };
+    if (tabs.length > 1) frag.appendChild(makeSeg(tabs.map(t => t.name), i => show(tabs[i]), 'Examples'));
+    frag.appendChild(holder);
+    frag.appendChild(cap);
+    el.replaceWith(frag);
+    show(tabs[0]);
+  };
+
+  /* ================= transcripts ================= */
+  const mountTranscript = (el, body) => {
+    const { tabs } = splitTabs(body);
+    if (!tabs.length) return;
+    const frag = document.createDocumentFragment();
+    const card = document.createElement('div');
+    card.className = 'card';
+    const show = t => {
+      const roles = [], msgs = [];
+      t.lines.forEach(l => {
+        if (l.startsWith('>')) { msgs.push({ aside: l.replace(/^>\s?/, '') }); return; }
+        const m = l.match(/^([^:]{1,32}):\s+(.*)$/);
+        if (m) {
+          const who = m[1].trim();
+          if (!/^(action|tool|call)/i.test(who) && !roles.includes(who)) roles.push(who);
+          msgs.push({ who, txt: m[2] });
+        } else if (msgs.length && msgs[msgs.length - 1].txt != null) msgs[msgs.length - 1].txt += '\n' + l;
+      });
+      card.innerHTML = `<div class="card-head"><div class="card-title">${inline(t.keys.title || t.name || '')}</div><img class="card-mark" src="${MARK}" alt=""></div><div class="chat" style="margin-top:18px"></div>${t.keys.caption ? `<p class="caption">${inline(t.keys.caption)}</p>` : ''}`;
+      const chat = card.querySelector('.chat');
+      msgs.forEach(m => {
+        const d = document.createElement('div');
+        if (m.aside != null) { d.className = 'aside'; d.innerHTML = inline(m.aside); }
+        else {
+          const act = /^(action|tool|call)/i.test(m.who);
+          d.className = 'msg' + (act ? ' act' : roles.indexOf(m.who) % 2 ? ' r' : '');
+          d.innerHTML = `<div class="who">${esc(m.who)}</div><div class="txt">${act ? esc(m.txt).replace(/\n/g, '<br>') : inline(m.txt).replace(/\n/g, '<br>')}</div>`;
+        }
+        chat.appendChild(d);
+      });
+    };
+    if (tabs.length > 1) frag.appendChild(makeSeg(tabs.map(t => t.name), i => show(tabs[i]), 'Conversations'));
+    frag.appendChild(card);
+    el.replaceWith(frag);
+    show(tabs[0]);
+  };
+
+  /* ================= page ================= */
+  const render = md => {
+    const [meta, body] = parseFront(md.replace(/\r\n/g, '\n'));
+    const { html, heads } = blocks(body, { base: SRC });
+
     const title = meta.title || 'Untitled';
     $('title').innerHTML = inline(title);
-    splitWords($('title'));
-    $('dek').innerHTML = meta.dek ? inline(meta.dek) : '';
-    $('byline').innerHTML = [meta.byline, meta.date].filter(Boolean).map(inline).join(' · ');
+    $('date').innerHTML = meta.date ? inline(meta.date) : '';
+    $('byline').innerHTML = meta.byline ? inline(meta.byline) : '';
     document.title = title.replace(/[*_]/g, '');
-    if (meta.dek) {
-      document.querySelector('meta[name="description"]').content = meta.dek.replace(/[*_]/g, '');
-    }
+    if (meta.dek) document.querySelector('meta[name="description"]').content = meta.dek;
     if (meta.site) $('site').href = meta.site;
     if (meta.site_name) $('site').textContent = meta.site_name;
+    if (meta.hero) {
+      const u = new URL(meta.hero, SRC).href;
+      $('heroMedia').innerHTML = /\.(mp4|webm|mov)$/i.test(meta.hero)
+        ? `<video src="${esc(u)}" controls playsinline preload="metadata"${meta.poster ? ` poster="${esc(new URL(meta.poster, SRC).href)}"` : ''}></video>`
+        : `<img src="${esc(u)}" alt="${esc(meta.hero_alt || '')}">`;
+    }
 
-    /* chapters */
-    let n = 0;
-    $('content').innerHTML = sections.filter(s => s.title || s.html.length).map(s => {
-      const head = s.title
-        ? `<div class="head"><span class="num" aria-hidden="true">${roman(++n)}</span><h2>${inline(s.title)}</h2></div>`
-        : '';
-      return `<section class="chapter ${s.cls}"><div class="inner">${head}${s.html.join('')}</div></section>`;
-    }).join('');
+    $('content').innerHTML = html;
+    pending.splice(0).forEach(p => {
+      const el = $(p.id);
+      if (!el) return;
+      if (p.lang === 'chart') mountChart(el, p.body);
+      else if (p.lang === 'compare') mountCompare(el, p.body, SRC);
+      else mountTranscript(el, p.body);
+    });
 
-    /* a drop cap only on a real opening paragraph */
-    const first = document.querySelector('.intro .inner > p:first-child');
-    if (first && first.textContent.length > 180) first.classList.add('drop');
-
-    /* bars animate when they reach the screen */
-    const bars = document.querySelectorAll('.bars');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { threshold: .4 });
-      bars.forEach(b => io.observe(b));
-    } else bars.forEach(b => b.classList.add('in'));
+    /* contents rail, with the current section lit */
+    if (heads.length >= 2) {
+      $('toc').innerHTML = '<ol>' + heads.map(h => `<li><a href="#${h.id}">${h.txt}</a></li>`).join('') + '</ol>';
+      const links = [...$('toc').querySelectorAll('a')];
+      const hs = heads.map(h => $(h.id));
+      const toc = $('toc'), list = toc.querySelector('ol');
+      const spy = () => {
+        const tr = list.getBoundingClientRect();
+        const over = [...document.querySelectorAll('#content .wide')].some(w => {
+          const r = w.getBoundingClientRect();
+          return r.left < tr.right && r.top < tr.bottom && r.bottom > tr.top;
+        });
+        toc.classList.toggle('hide', over);
+        let k = 0;
+        hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) k = i; });
+        links.forEach((a, i) => a.classList.toggle('on', i === k));
+      };
+      addEventListener('scroll', spy, { passive: true });
+      spy();
+    }
   };
 
   fetch(SRC, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(render)
     .catch(() => {
-      $('title').textContent = 'Writeup';
-      $('content').innerHTML = `<p class="notice">Couldn't load writeup.md. Open this page over http (the dev server or the deployed site), not as a local file.</p>`;
+      $('title').textContent = 'Verity Bench';
+      $('content').innerHTML = '<p class="placeholder">Could not load the writeup. Open this page over http (the dev server or the deployed site), not as a local file.</p>';
     });
-
-  /* reading progress */
-  const bar = document.querySelector('.progress');
-  let tick = false;
-  addEventListener('scroll', () => {
-    if (tick) return; tick = true;
-    requestAnimationFrame(() => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
-      tick = false;
-    });
-  }, { passive: true });
 })();
 </script>
 </body>
