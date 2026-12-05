@@ -3,9 +3,5 @@
   "framework": "vite",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "site/dist",
-  "routes": [
-    { "src": "/", "has": [{ "type": "host", "value": "bench.verity.garden" }], "dest": "/bench/index.html" },
-    { "src": "/(.*)", "has": [{ "type": "host", "value": "bench.verity.garden" }], "dest": "/bench/$1" }
-  ]
+  "outputDirectory": "site/dist"
 }
