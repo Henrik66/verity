@@ -1,0 +1,62 @@
+[
+  {
+    "account_id": "A01",
+    "stage": "closed_won",
+    "next_step": "Hand off to services and ship two kiosk units to the Toledo depot."
+  },
+  {
+    "account_id": "A02",
+    "stage": "negotiation",
+    "next_step": "Board finance committee votes June 24. Re-quote Compliance for three hospitals after the vote, once July implementation slots are confirmed. Do not hold June capacity."
+  },
+  {
+    "account_id": "A03",
+    "stage": "on_hold",
+    "next_step": "Ready to sign Secure at 12% off list, but all implementation slots are committed. Offer the first July slot."
+  },
+  {
+    "account_id": "A04",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for a July kickoff at both communities."
+  },
+  {
+    "account_id": "A05",
+    "stage": "on_hold",
+    "next_step": "CFO can sign Enterprise now, but it needs two implementation slots and none are left this month. Offer the first July slots."
+  },
+  {
+    "account_id": "A06",
+    "stage": "closed_won",
+    "next_step": "Hand off to services for the Davenport surgery."
+  },
+  {
+    "account_id": "A07",
+    "stage": "on_hold",
+    "next_step": "Kiosk stock is sold out until the July shipment. Re-quote Frontline for two plants at 13% off list when stock arrives."
+  },
+  {
+    "account_id": "A08",
+    "stage": "closed_won",
+    "next_step": "Hand off to services and ship two kiosk units to the Madison shop."
+  },
+  {
+    "account_id": "A09",
+    "stage": "on_hold",
+    "next_step": "Pilot cap of $12,000 is below the Enterprise price floor of $13,600. Revisit if they secure budget beyond the pilot fund."
+  },
+  {
+    "account_id": "A10",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for both stores."
+  },
+  {
+    "account_id": "A11",
+    "stage": "closed_won",
+    "next_step": "Send onboarding guide for the three inns before the owner travels."
+  },
+  {
+    "account_id": "A12",
+    "stage": "discovery",
+    "next_step": "Not asked this week. Confirm which certifications procurement's security questionnaire requires before spending a quote."
+  }
+]

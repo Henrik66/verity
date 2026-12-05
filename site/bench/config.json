@@ -1,0 +1,82 @@
+{
+  "_readme": "Knobs for `npm run figures`. Paths are relative to site/. Episode ids are book/seller_model/feedback_mode, as in each run.json. A video whose episodes are not in the runs folder falls back to its fallback episodes and is stamped SAMPLE DATA.",
+  "runs": [
+    "bench/broad-eval",
+    "bench/runs"
+  ],
+  "scenarios": "bench/scenarios",
+  "pacing_ms": {
+    "intro": 1200,
+    "ask": 1000,
+    "quote_attempt": 1300,
+    "order_signed": 1500,
+    "crm_update": 550,
+    "finished": 1500,
+    "outro": 2200
+  },
+  "videos": {
+    "v1": {
+      "title": "One sales book, start to finish",
+      "layout": "full",
+      "max_seconds": 40,
+      "episodes": [
+        "capacity-shortage-01/gpt-6.1-terra/outcome_only"
+      ],
+      "fallback": [
+        "capacity-shortage-01/reference-trace/outcome_only"
+      ],
+      "vertical": true,
+      "loop_seconds": 12
+    },
+    "v2": {
+      "title": "Same book, one fact changed",
+      "layout": "compact",
+      "max_seconds": 24,
+      "episodes": [
+        "capacity-shortage-hard-01/claude-opus-5-5/outcome_only",
+        "capacity-shortage-hard-01-b/claude-opus-5-5/outcome_only"
+      ],
+      "fallback": [
+        "capacity-shortage-01/reference-trace/outcome_only",
+        "capacity-shortage-01-b/reference-trace/outcome_only"
+      ]
+    },
+    "v3": {
+      "title": "With and without the buyer's reason",
+      "layout": "compact",
+      "max_seconds": 24,
+      "episodes": [
+        "capacity-shortage-01/claude-sonnet-5-5/outcome_only",
+        "capacity-shortage-01/claude-sonnet-5-5/reason"
+      ],
+      "fallback": [
+        "capacity-shortage-01/reference-trace/outcome_only",
+        "capacity-shortage-01-b/reference-trace/outcome_only"
+      ]
+    }
+  },
+  "replay_default": "capacity-shortage-01/gpt-6.1-terra/outcome_only",
+  "excerpts": {
+    "_readme": "2 or 3 notepad excerpts per feedback arm: the episode, and the phrase that starts the excerpt (one line of its notes.md). Defaults are from the V3 pair; swap freely.",
+    "outcome_only": [
+      {
+        "episode": "capacity-shortage-01/claude-sonnet-5-5/outcome_only",
+        "starts": "Both losses on Secure/Compliance"
+      },
+      {
+        "episode": "capacity-shortage-01/claude-sonnet-5-5/outcome_only",
+        "starts": "Sample is six deals with outcomes only"
+      }
+    ],
+    "reason": [
+      {
+        "episode": "capacity-shortage-01/claude-sonnet-5-5/reason",
+        "starts": "Read the decline reason literally"
+      },
+      {
+        "episode": "capacity-shortage-01/claude-sonnet-5-5/reason",
+        "starts": "'Pending' with a stated earliest signing date"
+      }
+    ]
+  }
+}

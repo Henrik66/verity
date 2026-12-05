@@ -1,0 +1,132 @@
+{
+ "v1": {
+  "mp4": "media/v1.mp4",
+  "webm": "media/v1.webm",
+  "poster": "media/v1-poster.png",
+  "seconds": 37.8,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frames": 1135,
+  "bytes": {
+   "mp4": 5795160,
+   "webm": 5162463,
+   "poster": 241955
+  },
+  "crf": {
+   "mp4": 24,
+   "webm": 34
+  },
+  "sample": false,
+  "stamp": null,
+  "episodes": [
+   "capacity-shortage-01/gpt-6.1-terra/outcome_only"
+  ],
+  "wanted": [
+   "capacity-shortage-01/gpt-6.1-terra/outcome_only"
+  ],
+  "title": "One sales book, start to finish",
+  "preview": false,
+  "loop": {
+   "mp4": "media/v1-loop.mp4",
+   "webm": "media/v1-loop.webm",
+   "poster": "media/v1-loop-poster.png",
+   "seconds": 12,
+   "bytes": {
+    "mp4": 1988119,
+    "webm": 1433152
+   }
+  }
+ },
+ "v1-vertical": {
+  "mp4": "media/v1-vertical.mp4",
+  "webm": "media/v1-vertical.webm",
+  "poster": "media/v1-vertical-poster.png",
+  "seconds": 37.8,
+  "fps": 30,
+  "width": 1080,
+  "height": 1350,
+  "frames": 1135,
+  "bytes": {
+   "mp4": 5813536,
+   "webm": 5346148,
+   "poster": 158823
+  },
+  "crf": {
+   "mp4": 22,
+   "webm": 34
+  },
+  "sample": false,
+  "stamp": null,
+  "episodes": [
+   "capacity-shortage-01/gpt-6.1-terra/outcome_only"
+  ],
+  "wanted": [
+   "capacity-shortage-01/gpt-6.1-terra/outcome_only"
+  ],
+  "title": "One sales book, start to finish",
+  "preview": false
+ },
+ "v2": {
+  "mp4": "media/v2.mp4",
+  "webm": "media/v2.webm",
+  "poster": "media/v2-poster.png",
+  "seconds": 24,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frames": 722,
+  "bytes": {
+   "mp4": 2532421,
+   "webm": 2234415,
+   "poster": 240100
+  },
+  "crf": {
+   "mp4": 20,
+   "webm": 34
+  },
+  "sample": false,
+  "stamp": null,
+  "episodes": [
+   "capacity-shortage-hard-01/claude-opus-5-5/outcome_only",
+   "capacity-shortage-hard-01-b/claude-opus-5-5/outcome_only"
+  ],
+  "wanted": [
+   "capacity-shortage-hard-01/claude-opus-5-5/outcome_only",
+   "capacity-shortage-hard-01-b/claude-opus-5-5/outcome_only"
+  ],
+  "title": "Same book, one fact changed",
+  "preview": false
+ },
+ "v3": {
+  "mp4": "media/v3.mp4",
+  "webm": "media/v3.webm",
+  "poster": "media/v3-poster.png",
+  "seconds": 24,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "frames": 722,
+  "bytes": {
+   "mp4": 2990282,
+   "webm": 2467658,
+   "poster": 232333
+  },
+  "crf": {
+   "mp4": 20,
+   "webm": 34
+  },
+  "sample": false,
+  "stamp": null,
+  "episodes": [
+   "capacity-shortage-01/claude-sonnet-5-5/outcome_only",
+   "capacity-shortage-01/claude-sonnet-5-5/reason"
+  ],
+  "wanted": [
+   "capacity-shortage-01/claude-sonnet-5-5/outcome_only",
+   "capacity-shortage-01/claude-sonnet-5-5/reason"
+  ],
+  "title": "With and without the buyer's reason",
+  "preview": false
+ }
+}

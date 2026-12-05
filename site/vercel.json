@@ -6,6 +6,40 @@
   "outputDirectory": "dist",
   "routes": [
     {
+      "src": "/test",
+      "has": [
+        {
+          "type": "host",
+          "value": "bench.verity.garden"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/test/"
+      }
+    },
+    {
+      "src": "/test/",
+      "has": [
+        {
+          "type": "host",
+          "value": "bench.verity.garden"
+        }
+      ],
+      "dest": "/bench/test/index.html"
+    },
+    {
+      "src": "/bench/test",
+      "status": 308,
+      "headers": {
+        "Location": "/bench/test/"
+      }
+    },
+    {
+      "src": "/bench/test/",
+      "dest": "/bench/test/index.html"
+    },
+    {
       "src": "/",
       "has": [
         {
