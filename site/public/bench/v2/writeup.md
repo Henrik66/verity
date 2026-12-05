@@ -43,6 +43,11 @@ TEXT
 
 ## Summary
 
+<figure class="demo-video">
+<div class="figure-img"><iframe src="https://www.youtube-nocookie.com/embed/EzL6mrQD-48" title="Verity Bench demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<figcaption>Two minute demo. <a href="https://youtu.be/EzL6mrQD-48">Watch on YouTube</a></figcaption>
+</figure>
+
 [write here]
 
 ## How a task works
