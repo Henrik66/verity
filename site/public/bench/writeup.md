@@ -5,7 +5,8 @@ byline: Pranav Balakrishnan, Arsh Singh, Henrik Gombos
 date: December 5, 2026
 hero:
 site: https://frontieraievals.com
-site_name: Frontier AI Evals
+site_prefix: Won 1st Overall & Revenue Track @
+site_name: frontieraievals.com
 ---
 
 <!--
@@ -30,10 +31,6 @@ WRITING SLOTS
 <div class="figure-img"><iframe src="https://www.youtube-nocookie.com/embed/EzL6mrQD-48" title="Verity Bench demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 <figcaption>Two minute demo. <a href="https://youtu.be/EzL6mrQD-48">Watch on YouTube</a></figcaption>
 </figure>
-
-You can access VerityBench here: [https://github.com/Henrik66/veritybench/](https://github.com/Henrik66/veritybench/)
-
-**Note:** The runs for non-open-weights models here were run locally in Docker. They have been rerun in Valkyrie, but the results here reflect information from the Docker runs.
 
 ## Introduction
 

@@ -1092,7 +1092,7 @@ td.n,th.n{text-align:right}
     $('date').innerHTML = meta.date ? inline(meta.date) : '';
     $('byline').innerHTML = meta.byline ? inline(meta.byline) : '';
     $('sub').innerHTML = meta.subtitle ? inline(meta.subtitle) : DEV ? '<span class="slot">[write subtitle]</span>' : '';
-    if (meta.site) $('heroLinks').innerHTML = `<a href="${esc(meta.site)}" target="_blank" rel="noopener">${esc(meta.site_name || meta.site)}</a>`;
+    if (meta.site) $('heroLinks').innerHTML = `${meta.site_prefix ? esc(meta.site_prefix) + ' ' : ''}<a href="${esc(meta.site)}" target="_blank" rel="noopener">${esc(meta.site_name || meta.site)}</a>`;
     document.title = title.replace(/[*_]/g, '');
     if (meta.dek) document.querySelector('meta[name="description"]').content = meta.dek;
     if (meta.hero && /^v\d/.test(meta.hero)) {
