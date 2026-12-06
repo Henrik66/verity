@@ -57,6 +57,8 @@ button{font:inherit;color:inherit}
 .date{font-size:15px;color:var(--muted);margin-bottom:18px}
 .date:empty{display:none}
 h1 .brand{color:#ffda47;white-space:nowrap;display:block}
+h1 a.brand{text-decoration:none;width:fit-content}
+h1 a.brand:hover{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:.06em}
 h1 .brand-mark{height:.78em;width:.78em;vertical-align:-.06em;margin-right:.22em}
 h1{font-weight:500;font-size:clamp(40px,5.2vw,64px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
 .byline{margin-top:22px;font-size:16px;line-height:1.5;color:var(--muted)}
@@ -1088,7 +1090,9 @@ td.n,th.n{text-align:right}
 
     const title = meta.title || 'Untitled';
     /* brand: the smiley mark and "VerityBench" in the brand yellow, kept together on one line */
-    $('title').innerHTML = inline(title).replace(/^VerityBench(:?)/, `<span class="brand"><img class="brand-mark" src="${MARK}" alt="">VerityBench$1</span>`);
+    $('title').innerHTML = inline(title).replace(/^VerityBench(:?)/, meta.repo
+      ? `<a class="brand" href="${esc(meta.repo)}" target="_blank" rel="noopener"><img class="brand-mark" src="${MARK}" alt="">VerityBench$1</a>`
+      : `<span class="brand"><img class="brand-mark" src="${MARK}" alt="">VerityBench$1</span>`);
     $('date').innerHTML = meta.date ? inline(meta.date) : '';
     $('byline').innerHTML = meta.byline ? inline(meta.byline) : '';
     $('sub').innerHTML = meta.subtitle ? inline(meta.subtitle) : DEV ? '<span class="slot">[write subtitle]</span>' : '';

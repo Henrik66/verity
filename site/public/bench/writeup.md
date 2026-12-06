@@ -1,7 +1,8 @@
 ---
 title: VerityBench
 subtitle: Evaluating Sales Agents Under Constraints
-byline: Pranav Balakrishnan, Arsh Singh, Henrik Gombos
+byline: [Pranav Balakrishnan](https://www.linkedin.com/in/pranavbalakri/), [Arsh Singh](https://www.linkedin.com/in/arshsingh5/), [Henrik Gombos](https://www.linkedin.com/in/henrikgombos/)
+repo: https://github.com/Henrik66/veritybench
 date: December 5, 2026
 hero:
 site: https://frontieraievals.com
