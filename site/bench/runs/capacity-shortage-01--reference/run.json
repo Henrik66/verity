@@ -1,7 +1,0 @@
-{
-  "schema_version": 1,
-  "case_id": "capacity-shortage-01",
-  "seller_model": "reference-trace",
-  "feedback_mode": "outcome_only",
-  "finished": true
-}

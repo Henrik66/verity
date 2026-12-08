@@ -1,60 +1,31 @@
-# Verity
+# verity.garden
 
-**Checks that explain themselves.**
+The site for Verity. It serves:
 
-Verity is Python whose truth values explain themselves, to people and to agents. It is Python 3.12 plus a few keywords: the truth literals `verity` and `falsity`, `p because m`, and the quantifiers `forall` and `exists`. Every truth carries *testimony*: a verity carries a witness, and a falsity carries a refutation. Comparisons, `and`, `or`, `not`, `forall`, `exists` and `all_of` assemble it for you, and `because` lets you state your own claims, with stable reason IDs and hints. Testimony renders as an indented tree for people and as JSON (schema `verity.testimony/0`) for tools and coding agents. When nobody looks, the compiler skips building it, so ordinary control flow costs nothing extra.
+- `verity.garden`: the garden homepage.
+- `bench.verity.garden` and `verity.garden/bench/`: the VerityBench report.
 
-```python
-from testimony import explain
+The bench itself lives at [Henrik66/veritybench](https://github.com/Henrik66/veritybench). A Markdown copy of the report is in [`VERITYBENCH_WRITEUP.md`](VERITYBENCH_WRITEUP.md).
 
-primes = [2, 3, 5, 7, 11, 13]
+## Layout
 
-print(explain(forall p in primes, p % 2 == 1))
-```
+- `site/index.html`, `site/src/`: the homepage (React, Vite, Three.js). Plants are SVG, the smiling sphere is WebGL with an SVG fallback, and motion respects reduced-motion settings.
+- `site/public/bench/`: the bench report. `index.html` renders `writeup.md` and draws figures from `data/figures.json` and `media/`. Open it with `?demo` to see every component the writeup syntax supports.
+- `site/bench/`: scripts that rebuild the report's data and videos from the raw eval (`site/bench/v2-eval/`, kept local and out of git). `npm --prefix site run figures` runs them all.
+- `site/vercel.json`: hosting and routes.
 
-```
-falsity
-  counterexample: p = 2 (primes[0])
-    p % 2 == 1: 0 != 1
-```
-
-Verity compiles to plain Python, so all of CPython and its libraries come along. The runtime is also a Python package, `verity-testimony`, so Python code and test suites can use testimony without `.ity` files.
-
-More in [`examples/`](examples/), and in the reference documentation, [*Verity Programming*](https://www.verity.garden/book/cover.html) (also as plain text for language models: [`llms.txt`](https://www.verity.garden/book/llms.txt), [`verity.txt`](https://www.verity.garden/book/verity.txt)).
-
-## Status
-
-**Early.** The compiler is being written in Rust (hand-written lexer and parser) and will emit Python. Milestone 1, the runtime library in [`runtime/`](runtime/), comes first. See [CLAUDE.md](CLAUDE.md) for the spec and milestones.
-
-## Homepage development
-
-The garden homepage uses React, Vite, and Three.js. Botanical illustrations are
-editable SVG, and only the smiling character needs WebGL. A matching SVG character
-remains available when WebGL cannot start. Motion respects the system's reduced
-motion preference. The current frontend is the garden scene alone, without text,
-controls, or facial animation.
+## Development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. `npm run build` creates the static site in
-`site/dist`, and `npm run preview` serves that build. GitHub Pages builds and deploys
-this directory through `.github/workflows/pages.yml`.
+`npm run build` writes the static site to `site/dist`, and `npm run preview` serves it. With the dev server running, `npm run test:site` runs the homepage smoke checks (installed Chrome on macOS, or `npx playwright install chromium`).
 
-The frontend's dependencies and lockfile live in `site/`. Root-level commands
-forward to that package, and `npm ci` installs it automatically. It also builds
-independently with `cd site && npm ci && npm run build`.
+## Hosting
 
-`verity.garden` is hosted on Vercel. Both the repository root and `site/` include
-explicit Vercel configuration, supporting either project root selection. Vercel
-must serve the generated `dist` directory, never the unbuilt source `index.html`.
-
-With the dev server running, `npm run test:site` runs the browser smoke checks.
-It uses an installed Chrome on macOS, or Playwright Chromium elsewhere (install
-with `npx playwright install chromium`). Set `SITE_URL` or `CHROME_PATH` to override
-the defaults. Screenshots are saved under `site/test-results/`.
+Vercel, with the project's root directory set to `site/`, so only `site/vercel.json` is read. Requests to `bench.verity.garden` are rewritten to `/bench/`.
 
 ## License
 

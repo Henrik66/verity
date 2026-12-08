@@ -6,72 +6,11 @@
   "outputDirectory": "dist",
   "routes": [
     {
-      "src": "/v2",
-      "has": [
-        {
-          "type": "host",
-          "value": "bench.verity.garden"
-        }
-      ],
+      "src": "/bench",
       "status": 308,
       "headers": {
-        "Location": "/v2/"
+        "Location": "/bench/"
       }
-    },
-    {
-      "src": "/v2/",
-      "has": [
-        {
-          "type": "host",
-          "value": "bench.verity.garden"
-        }
-      ],
-      "dest": "/bench/v2/index.html"
-    },
-    {
-      "src": "/bench/v2",
-      "status": 308,
-      "headers": {
-        "Location": "/bench/v2/"
-      }
-    },
-    {
-      "src": "/bench/v2/",
-      "dest": "/bench/v2/index.html"
-    },
-    {
-      "src": "/test",
-      "has": [
-        {
-          "type": "host",
-          "value": "bench.verity.garden"
-        }
-      ],
-      "status": 308,
-      "headers": {
-        "Location": "/test/"
-      }
-    },
-    {
-      "src": "/test/",
-      "has": [
-        {
-          "type": "host",
-          "value": "bench.verity.garden"
-        }
-      ],
-      "dest": "/bench/test/index.html"
-    },
-    {
-      "src": "/bench/test",
-      "status": 308,
-      "headers": {
-        "Location": "/bench/test/"
-      }
-    },
-    {
-      "src": "/bench/test/",
-      "dest": "/bench/test/index.html"
     },
     {
       "src": "/",

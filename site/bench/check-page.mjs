@@ -11,9 +11,8 @@ import path from 'node:path';
 import { launch, newPage, ORIGIN, SITE } from './browser.mjs';
 
 const args = process.argv.slice(2);
-const OUT = path.resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--page') || path.join(SITE, 'bench/.check'));
+const OUT = path.resolve(args.find((a, i) => !a.startsWith('--') && true) || path.join(SITE, 'bench/.check'));
 const PROD = args.includes('--prod');
-const PAGE = args.includes('--page') ? args[args.indexOf('--page') + 1] : 'test';
 fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await launch();
@@ -23,7 +22,7 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   let bytes = 0;
   const media = [];
   page.on('response', async r => { try { const b = await r.body(); bytes += b.length; if (/\/media\//.test(r.url())) media.push(r.url().replace(/^.*\/media\//, '')); } catch { /* streamed */ } });
-  await page.goto(`${ORIGIN}/bench/${PAGE === 'main' ? '' : PAGE + '/'}index.html${PROD ? '?prod' : ''}`);
+  await page.goto(`${ORIGIN}/bench/index.html${PROD ? '?prod' : ''}`);
   await page.waitForSelector('.fig .fig-body svg, .fig .fig-body .rp-fit, .fig .fig-body video', { timeout: 15000 });
   await page.waitForTimeout(800);
   const before = [...media];
